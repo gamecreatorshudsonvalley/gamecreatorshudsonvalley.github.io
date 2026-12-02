@@ -43,6 +43,8 @@
     if (!u || u === "#") return null;
     if (/^(https?:\/\/|mailto:)/i.test(u)) return u;
     if (/^[\w\-./]+\.html(#[\w-]+)?$/i.test(u)) return u;
+    // In-page anchors, including the "#TODO-..." registration placeholders.
+    if (/^#[\w-]+$/.test(u)) return u;
     return null;
   }
 
@@ -143,9 +145,9 @@
   }
 
   function jamRegistration() {
-    var url = safeUrl(data.links.jamRegistration);
+    var url = safeUrl(data.links.ggjRegistration);
     return url
-      ? { href: url, label: "Register for Global Game Jam", available: true }
+      ? { href: url, label: "Register on the GGJ site", available: true }
       : { href: null, label: "Registration Coming Soon", available: false };
   }
 

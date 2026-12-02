@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hero art options (scratch) | GGJ 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  SCRATCH PAGE: hero art explorations for ggj-2027.html. Not linked from the site.
+  Day labels are SVG text here for speed; the chosen option will use real HTML text.
+-->
+<style>
+  :root {
+    --ink: #171938; --muted: #4a4d6b; --line: #e8e2d2; --bg: #faf8f2;
+    --purple: #5b35d5; --purple-2: #7c5cff; --purple-soft: #ece7ff;
+    --teal: #2fae6a; --teal-ink: #1f7a4d; --teal-soft: #e3f4ea;
+    --yellow: #ffcc00; --coral: #f26d35; --pink: #e8409a; --river: #156b91;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 80px; color: var(--ink); background: var(--bg); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.6rem; margin: 56px 0 6px; }
+  .lede, .sub { color: var(--muted); margin: 6px 0 0; max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin-top: 24px; }
+  .opt { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(23,25,56,.06), 0 8px 24px rgba(23,25,56,.08); }
+  .opt--js { border-top: 6px solid var(--purple); }
+  .opt--ggj { border-top: 6px solid var(--teal); }
+  .stage { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 12px; }
+  .opt--js .stage { background: radial-gradient(circle at 50% 55%, var(--purple-soft), #fff 75%); }
+  .opt--ggj .stage { background: radial-gradient(circle at 50% 55%, var(--teal-soft), #fff 75%); }
+  .stage svg { width: 100%; height: 100%; overflow: visible; }
+  .info { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
+  .info h3 { font-size: 1.15rem; }
+  .info p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font: 800 .75rem Inter, sans-serif; letter-spacing: .05em; color: #fff; border-radius: 6px; vertical-align: 2px; }
+  .opt--js .tag { background: var(--purple); }
+  .opt--ggj .tag { background: var(--teal-ink); }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+
+  /* ---------- J1 Skill meters (HTML) ---------- */
+  .meters { width: 86%; display: grid; gap: 12px; }
+  .meter { display: grid; grid-template-columns: 48px 1fr 22px; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; }
+  .meter b { font-size: .75rem; letter-spacing: .06em; color: #fff; background: var(--purple); border-radius: 7px; text-align: center; padding: 3px 0; }
+  .meter .bar { height: 14px; background: var(--purple-soft); border-radius: 99px; overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: var(--fill); background: linear-gradient(90deg, var(--purple-2), var(--purple)); border-radius: 99px; animation: j1-fill 6s ease-out infinite; animation-delay: var(--d); }
+  .meter svg { width: 22px; height: 22px; animation: j1-star 6s ease-out infinite; animation-delay: var(--d); }
+  @keyframes j1-fill { 0%, 4% { width: 0; } 18%, 88% { width: var(--fill); } 100% { width: 0; } }
+  @keyframes j1-star { 0%, 16% { transform: scale(0); } 22% { transform: scale(1.3); } 26%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+
+  /* ---------- J2 Stacking blocks ---------- */
+  .j2 .blk { animation: 6s cubic-bezier(.3,1.4,.6,1) infinite; }
+  .j2 .b1 { animation-name: j2-b1; } .j2 .b2 { animation-name: j2-b2; }
+  .j2 .b3 { animation-name: j2-b3; } .j2 .b4 { animation-name: j2-b4; }
+  .j2 .flag { transform-box: fill-box; transform-origin: 0 100%; animation: j2-flag 6s ease-out infinite; }
+  @keyframes j2-b1 { 0%, 2% { transform: translateY(-260px); opacity: 0; } 12%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j2-b2 { 0%, 14% { transform: translateY(-260px); opacity: 0; } 24%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j2-b3 { 0%, 26% { transform: translateY(-260px); opacity: 0; } 36%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j2-b4 { 0%, 38% { transform: translateY(-260px); opacity: 0; } 48%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j2-flag { 0%, 50% { transform: scaleY(0); } 58%, 86% { transform: scaleY(1); } 94%, 100% { transform: scaleY(0); } }
+
+  /* ---------- J3 Power-up path ---------- */
+  .j3 .hero-blob { animation: j3-move 7s ease-in-out infinite; }
+  @keyframes j3-move {
+    0%, 12% { transform: translate(60px, 196px); opacity: 1; }
+    18% { transform: translate(95px, 140px); }
+    24%, 36% { transform: translate(130px, 166px); }
+    42% { transform: translate(165px, 110px); }
+    48%, 60% { transform: translate(200px, 136px); }
+    66% { transform: translate(235px, 80px); }
+    72%, 90% { transform: translate(270px, 106px); opacity: 1; }
+    96% { opacity: 0; transform: translate(270px, 106px); }
+    97% { opacity: 0; transform: translate(60px, 196px); }
+    100% { opacity: 1; transform: translate(60px, 196px); }
+  }
+  .j3 .lit { transform-box: fill-box; transform-origin: center; animation: 7s ease-out infinite; }
+  .j3 .c1 { animation-name: j3-c1; } .j3 .c2 { animation-name: j3-c2; }
+  .j3 .c3 { animation-name: j3-c3; } .j3 .c4 { animation-name: j3-c4; }
+  @keyframes j3-c1 { 0%, 4% { transform: scale(0); } 9% { transform: scale(1.3); } 12%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes j3-c2 { 0%, 24% { transform: scale(0); } 29% { transform: scale(1.3); } 32%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes j3-c3 { 0%, 48% { transform: scale(0); } 53% { transform: scale(1.3); } 56%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes j3-c4 { 0%, 72% { transform: scale(0); } 77% { transform: scale(1.3); } 80%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+
+  /* ---------- J4 Light bulbs ---------- */
+  .j4 .glow { animation: j4-glow 4.8s ease-in-out infinite; animation-delay: var(--d); }
+  .j4 .bulb { animation: j4-bulb 4.8s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes j4-glow { 0%, 6% { opacity: 0; } 16%, 66% { opacity: .55; } 80%, 100% { opacity: 0; } }
+  @keyframes j4-bulb { 0%, 6% { fill: #fff; } 16%, 66% { fill: #ffcc00; } 80%, 100% { fill: #fff; } }
+
+  /* ---------- G1 Puzzle ---------- */
+  .g1 .pc { animation: g1-in 5s cubic-bezier(.3,1.3,.6,1) infinite; }
+  .g1 .pop { transform-box: fill-box; transform-origin: center; animation: g1-pop 5s ease-out infinite; }
+  @keyframes g1-in { 0%, 6% { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0; } 34%, 86% { transform: none; opacity: 1; } 96%, 100% { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0; } }
+  @keyframes g1-pop { 0%, 34% { transform: scale(0); opacity: 0; } 42% { transform: scale(1.25); opacity: 1; } 48%, 84% { transform: scale(1); opacity: 1; } 92%, 100% { transform: scale(0); opacity: 0; } }
+
+  /* ---------- G2 Multiplayer cursors ---------- */
+  .g2 .cur { animation: 8s ease-in-out infinite; }
+  .g2 .k1 { animation-name: g2-k1; } .g2 .k2 { animation-name: g2-k2; }
+  .g2 .k3 { animation-name: g2-k3; } .g2 .k4 { animation-name: g2-k4; }
+  @keyframes g2-k1 { 0% { transform: translate(300px, 230px); } 14%, 20% { transform: translate(110px, 182px); } 40%, 88% { transform: translate(64px, 214px); } 100% { transform: translate(300px, 230px); } }
+  @keyframes g2-k2 { 0%, 10% { transform: translate(14px, 232px); } 28%, 34% { transform: translate(122px, 150px); } 54%, 88% { transform: translate(20px, 150px); } 100% { transform: translate(14px, 232px); } }
+  @keyframes g2-k3 { 0%, 22% { transform: translate(306px, 14px); } 42%, 48% { transform: translate(196px, 112px); } 66%, 88% { transform: translate(292px, 70px); } 100% { transform: translate(306px, 14px); } }
+  @keyframes g2-k4 { 0%, 34% { transform: translate(14px, 14px); } 56%, 62% { transform: translate(246px, 142px); } 78%, 88% { transform: translate(296px, 196px); } 100% { transform: translate(14px, 14px); } }
+  .g2 .it { transform-box: fill-box; transform-origin: 50% 100%; animation: 8s ease-out infinite; }
+  .g2 .i1 { animation-name: g2-i1; } .g2 .i2 { animation-name: g2-i2; }
+  .g2 .i3 { animation-name: g2-i3; } .g2 .i4 { animation-name: g2-i4; }
+  @keyframes g2-i1 { 0%, 14% { transform: scale(0); } 18% { transform: scale(1.15); } 21%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  @keyframes g2-i2 { 0%, 28% { transform: scale(0); } 32% { transform: scale(1.15); } 35%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  @keyframes g2-i3 { 0%, 42% { transform: scale(0); } 46% { transform: scale(1.15); } 49%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  @keyframes g2-i4 { 0%, 56% { transform: scale(0); } 60% { transform: scale(1.15); } 63%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+
+  /* ---------- G3 Orbit ---------- */
+  .g3 .orbit { transform-box: view-box; transform-origin: 160px 120px; animation: g3-spin 18s linear infinite; }
+  .g3 .upright { transform-box: fill-box; transform-origin: center; animation: g3-spin 18s linear infinite reverse; }
+  .g3 .beam { stroke-dasharray: 2 8; animation: g3-flow 1s linear infinite; }
+  .g3 .core { transform-box: fill-box; transform-origin: center; animation: g3-pulse 2s ease-in-out infinite; }
+  @keyframes g3-spin { to { transform: rotate(360deg); } }
+  @keyframes g3-flow { to { stroke-dashoffset: -10; } }
+  @keyframes g3-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+  /* ---------- G4 Animated high-five ---------- */
+  .g4 .arm { transform-box: view-box; animation: g4-arm 5s cubic-bezier(.4,1.5,.6,1) infinite; }
+  .g4 .burst { transform-box: fill-box; transform-origin: center; animation: g4-burst 5s ease-out infinite; }
+  @keyframes g4-arm { 0%, 10% { transform: rotate(var(--down)); } 32%, 76% { transform: rotate(0); } 92%, 100% { transform: rotate(var(--down)); } }
+  @keyframes g4-burst { 0%, 30% { transform: scale(0) rotate(-20deg); opacity: 0; } 38% { transform: scale(1.2); opacity: 1; } 44%, 74% { transform: scale(1); opacity: 1; } 82%, 100% { transform: scale(0); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hero art options</h1>
+  <p class="lede">Scratch page for the GGJ 2027 hero. Jumpstart options stay abstract, so no day is tied to a discipline. Global Game Jam options show people building together and are animated. With reduced motion turned on, each one shows its finished state.</p>
+
+  <!-- =================== JUMPSTART =================== -->
+  <h2>Jumpstart: abstract workshops</h2>
+  <p class="sub">Each says "one class a day, and you grow over the week" without saying what's taught when.</p>
+  <div class="grid">
+
+    <!-- J1 -->
+    <article class="opt opt--js">
+      <div class="stage">
+        <div class="meters" aria-hidden="true">
+          <div class="meter" style="--fill:25%;--d:0s"><b>MON</b><span class="bar"><i></i></span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffcc00" stroke="#171938" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="meter" style="--fill:50%;--d:.5s"><b>TUE</b><span class="bar"><i></i></span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffcc00" stroke="#171938" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="meter" style="--fill:75%;--d:1s"><b>WED</b><span class="bar"><i></i></span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffcc00" stroke="#171938" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <div class="meter" style="--fill:100%;--d:1.5s"><b>THU</b><span class="bar"><i></i></span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffcc00" stroke="#171938" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="info"><h3><span class="tag">J1</span>Skill meters</h3><p>A game-style XP bar fills a little more each day, and a star pops when it does. Easy to read, and it fits the current card layout.</p></div>
+    </article>
+
+    <!-- J2 -->
+    <article class="opt opt--js">
+      <div class="stage">
+        <svg class="j2" viewBox="0 0 320 240" aria-hidden="true">
+          <path d="M40 214 H280" stroke="#171938" stroke-width="4" stroke-linecap="round"/>
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <g class="blk b1"><rect x="96" y="172" width="128" height="40" rx="10" fill="#4b2bd1"/><text x="160" y="198" text-anchor="middle" font-size="15" fill="#fff" stroke="none">MON</text></g>
+            <g class="blk b2"><rect x="106" y="130" width="116" height="40" rx="10" fill="#5b35d5" transform="rotate(-3 164 150)"/><text x="164" y="156" text-anchor="middle" font-size="15" fill="#fff" stroke="none">TUE</text></g>
+            <g class="blk b3"><rect x="98" y="88" width="112" height="40" rx="10" fill="#7c5cff" transform="rotate(2 154 108)"/><text x="154" y="114" text-anchor="middle" font-size="15" fill="#fff" stroke="none">WED</text></g>
+            <g class="blk b4"><rect x="112" y="46" width="100" height="40" rx="10" fill="#ece7ff" transform="rotate(-2 162 66)"/><text x="162" y="72" text-anchor="middle" font-size="15" fill="#5b35d5" stroke="none">THU</text></g>
+            <g class="flag"><path d="M162 44 V6" fill="none"/><path d="M162 8 L196 16 L162 26 Z" fill="#2fae6a"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">J2</span>Building blocks</h3><p>One block drops in per day until the tower is done. Then a green flag goes up, which hands off to the jam color.</p></div>
+    </article>
+
+    <!-- J3 -->
+    <article class="opt opt--js">
+      <div class="stage">
+        <svg class="j3" viewBox="0 0 320 240" aria-hidden="true">
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <rect x="28" y="196" width="64" height="16" rx="6" fill="#5b35d5"/>
+            <rect x="98" y="166" width="64" height="16" rx="6" fill="#5b35d5"/>
+            <rect x="168" y="136" width="64" height="16" rx="6" fill="#5b35d5"/>
+            <rect x="238" y="106" width="64" height="16" rx="6" fill="#5b35d5"/>
+          </g>
+          <g font-size="12" fill="#5b35d5" text-anchor="middle">
+            <text x="60" y="230">MON</text><text x="130" y="200">TUE</text><text x="200" y="170">WED</text><text x="270" y="140">THU</text>
+          </g>
+          <!-- coins: outline always, fill when the player lands -->
+          <g fill="none" stroke="#5b35d5" stroke-width="2.5" stroke-dasharray="3 4">
+            <circle cx="60" cy="160" r="12"/><circle cx="130" cy="130" r="12"/><circle cx="200" cy="100" r="12"/><circle cx="270" cy="70" r="12"/>
+          </g>
+          <g fill="#ffcc00" stroke="#171938" stroke-width="3">
+            <circle class="lit c1" cx="60" cy="160" r="12"/><circle class="lit c2" cx="130" cy="130" r="12"/><circle class="lit c3" cx="200" cy="100" r="12"/><circle class="lit c4" cx="270" cy="70" r="12"/>
+          </g>
+          <!-- player (feet at 0,0) -->
+          <g class="hero-blob" transform="translate(270 106)">
+            <rect x="-14" y="-30" width="28" height="30" rx="9" fill="#fff" stroke="#171938" stroke-width="3"/>
+            <circle cx="-4" cy="-18" r="2.5" fill="#171938"/><circle cx="5" cy="-18" r="2.5" fill="#171938"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">J3</span>Level path</h3><p>A little player hops up four platforms, lighting a coin on each day. Very "game", and climbing up hints at getting ready.</p></div>
+    </article>
+
+    <!-- J4 -->
+    <article class="opt opt--js">
+      <div class="stage">
+        <svg class="j4" viewBox="0 0 320 240" aria-hidden="true">
+          <path d="M20 50 Q160 170 300 50" fill="none" stroke="#171938" stroke-width="3"/>
+          <g stroke="#171938" stroke-width="3">
+            <g style="--d:0s">
+              <path d="M60 65 V96"/><circle class="glow" cx="60" cy="122" r="28" fill="#ffcc00" stroke="none"/>
+              <rect x="52" y="94" width="16" height="12" rx="3" fill="#5b35d5"/><circle class="bulb" cx="60" cy="122" r="18" fill="#ffcc00"/>
+            </g>
+            <g style="--d:.5s">
+              <path d="M125 78 V118"/><circle class="glow" cx="125" cy="144" r="28" fill="#ffcc00" stroke="none"/>
+              <rect x="117" y="116" width="16" height="12" rx="3" fill="#5b35d5"/><circle class="bulb" cx="125" cy="144" r="18" fill="#ffcc00"/>
+            </g>
+            <g style="--d:1s">
+              <path d="M195 78 V118"/><circle class="glow" cx="195" cy="144" r="28" fill="#ffcc00" stroke="none"/>
+              <rect x="187" y="116" width="16" height="12" rx="3" fill="#5b35d5"/><circle class="bulb" cx="195" cy="144" r="18" fill="#ffcc00"/>
+            </g>
+            <g style="--d:1.5s">
+              <path d="M260 65 V96"/><circle class="glow" cx="260" cy="122" r="28" fill="#ffcc00" stroke="none"/>
+              <rect x="252" y="94" width="16" height="12" rx="3" fill="#5b35d5"/><circle class="bulb" cx="260" cy="122" r="18" fill="#ffcc00"/>
+            </g>
+          </g>
+          <g font-size="13" fill="#5b35d5" text-anchor="middle">
+            <text x="60" y="166">MON</text><text x="125" y="188">TUE</text><text x="195" y="188">WED</text><text x="260" y="166">THU</text>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">J4</span>Light bulbs</h3><p>A string of bulbs lights up one per day, like ideas clicking. It's the calmest of the four and works well next to a busy jam scene.</p></div>
+    </article>
+  </div>
+
+  <!-- =================== GLOBAL GAME JAM =================== -->
+  <h2>Global Game Jam: building together</h2>
+  <p class="sub">Four colors stand for four teammates. Each animation loops every 5 to 8 seconds.</p>
+  <div class="grid">
+
+    <!-- G1 -->
+    <article class="opt opt--ggj">
+      <div class="stage">
+        <svg class="g1" viewBox="0 0 320 240" aria-hidden="true">
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <g class="pc" style="--fx:-90px;--fy:-50px;--fr:-25deg"><path d="M90 50 H160 V73 a12 12 0 0 1 0 24 V120 H137 a12 12 0 0 0 -24 0 H90 Z" fill="#5b35d5"/></g>
+            <g class="pc" style="--fx:90px;--fy:-50px;--fr:20deg"><path d="M160 50 H230 V120 H207 a12 12 0 0 1 -24 0 H160 V97 a12 12 0 0 0 0 -24 Z" fill="#ffcc00"/></g>
+            <g class="pc" style="--fx:-90px;--fy:60px;--fr:18deg"><path d="M90 120 H113 a12 12 0 0 0 24 0 H160 V143 a12 12 0 0 1 0 24 V190 H90 Z" fill="#f26d35"/></g>
+            <g class="pc" style="--fx:90px;--fy:60px;--fr:-22deg"><path d="M160 120 H183 a12 12 0 0 0 24 0 H230 V190 H160 V167 a12 12 0 0 0 0 -24 Z" fill="#e8409a"/></g>
+          </g>
+          <g class="pop">
+            <circle cx="160" cy="120" r="30" fill="#2fae6a" stroke="#171938" stroke-width="3"/>
+            <path d="M149 106 V134 L173 120 Z" fill="#fff" stroke="#171938" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">G1</span>Puzzle pieces</h3><p>Four pieces fly in from the corners and lock together, then a play button pops in the middle. Says "your piece matters" at a glance.</p></div>
+    </article>
+
+    <!-- G2 -->
+    <article class="opt opt--ggj">
+      <div class="stage">
+        <svg class="g2" viewBox="0 0 320 240" aria-hidden="true">
+          <g transform="translate(30 24)">
+            <rect width="260" height="190" rx="16" fill="#fff" stroke="#171938" stroke-width="4"/>
+            <path d="M0 16 a16 16 0 0 1 16 -16 H244 a16 16 0 0 1 16 16 V30 H0 Z" fill="#171938"/>
+            <circle cx="20" cy="15" r="5" fill="#f26d35"/><circle cx="37" cy="15" r="5" fill="#ffcc00"/><circle cx="54" cy="15" r="5" fill="#2fae6a"/>
+          </g>
+          <!-- items each teammate places -->
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <rect class="it i1" x="52" y="176" width="120" height="16" rx="5" fill="#5b35d5"/>
+            <g class="it i2"><rect x="100" y="138" width="22" height="34" rx="7" fill="#f26d35"/><circle cx="111" cy="128" r="10" fill="#f26d35"/></g>
+            <g class="it i3"><circle cx="190" cy="104" r="9" fill="#ffcc00"/><circle cx="214" cy="92" r="9" fill="#ffcc00"/><circle cx="238" cy="104" r="9" fill="#ffcc00"/></g>
+            <g class="it i4"><rect x="196" y="160" width="76" height="16" rx="5" fill="#1f7a4d"/><path d="M248 158 V118" fill="none"/><path d="M248 120 L270 128 L248 136 Z" fill="#2fae6a"/></g>
+          </g>
+          <!-- cursors (tip at 0,0) -->
+          <g stroke="#171938" stroke-width="2" stroke-linejoin="round" font-size="10">
+            <g class="cur k1"><path d="M0 0 V20 L5 15 L9 24 L13 22 L9 13 H16 Z" fill="#5b35d5"/><rect x="14" y="20" width="22" height="14" rx="4" fill="#5b35d5"/><text x="25" y="31" text-anchor="middle" fill="#fff" stroke="none">P1</text></g>
+            <g class="cur k2"><path d="M0 0 V20 L5 15 L9 24 L13 22 L9 13 H16 Z" fill="#f26d35"/><rect x="14" y="20" width="22" height="14" rx="4" fill="#f26d35"/><text x="25" y="31" text-anchor="middle" fill="#171938" stroke="none">P2</text></g>
+            <g class="cur k3"><path d="M0 0 V20 L5 15 L9 24 L13 22 L9 13 H16 Z" fill="#ffcc00"/><rect x="14" y="20" width="22" height="14" rx="4" fill="#ffcc00"/><text x="25" y="31" text-anchor="middle" fill="#171938" stroke="none">P3</text></g>
+            <g class="cur k4"><path d="M0 0 V20 L5 15 L9 24 L13 22 L9 13 H16 Z" fill="#2fae6a"/><rect x="14" y="20" width="22" height="14" rx="4" fill="#2fae6a"/><text x="25" y="31" text-anchor="middle" fill="#171938" stroke="none">P4</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">G2</span>Shared screen</h3><p>Four teammate cursors build one level together: platform, player, coins, goal flag. It feels like a real jam, and it reuses the game window you already have.</p></div>
+    </article>
+
+    <!-- G3 -->
+    <article class="opt opt--ggj">
+      <div class="stage">
+        <svg class="g3" viewBox="0 0 320 240" aria-hidden="true">
+          <circle cx="160" cy="120" r="92" fill="none" stroke="#2fae6a" stroke-width="2" stroke-dasharray="4 8" opacity=".6"/>
+          <g class="orbit">
+            <g stroke-width="3" stroke-linecap="round" fill="none">
+              <path class="beam" d="M160 28 V82" stroke="#5b35d5"/>
+              <path class="beam" d="M252 120 H198" stroke="#ffcc00"/>
+              <path class="beam" d="M160 212 V158" stroke="#f26d35"/>
+              <path class="beam" d="M68 120 H122" stroke="#e8409a"/>
+            </g>
+            <g stroke="#171938" stroke-width="3">
+              <g class="upright"><circle cx="160" cy="28" r="22" fill="#5b35d5"/><circle cx="160" cy="22" r="7" fill="#fff"/><path d="M148 42 a12 10 0 0 1 24 0" fill="#fff"/></g>
+              <g class="upright"><circle cx="252" cy="120" r="22" fill="#ffcc00"/><circle cx="252" cy="114" r="7" fill="#fff"/><path d="M240 134 a12 10 0 0 1 24 0" fill="#fff"/></g>
+              <g class="upright"><circle cx="160" cy="212" r="22" fill="#f26d35"/><circle cx="160" cy="206" r="7" fill="#fff"/><path d="M148 226 a12 10 0 0 1 24 0" fill="#fff"/></g>
+              <g class="upright"><circle cx="68" cy="120" r="22" fill="#e8409a"/><circle cx="68" cy="114" r="7" fill="#fff"/><path d="M56 134 a12 10 0 0 1 24 0" fill="#fff"/></g>
+            </g>
+          </g>
+          <g class="core" stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <rect x="118" y="88" width="84" height="64" rx="12" fill="#fff"/>
+            <path d="M118 100 a12 12 0 0 1 12 -12 H190 a12 12 0 0 1 12 12 V104 H118 Z" fill="#171938"/>
+            <path d="M152 114 V140 L174 127 Z" fill="#2fae6a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">G3</span>Team orbit</h3><p>Four teammates circle one game, each feeding it a dotted stream. Calm, steady motion that won't pull attention from the headline.</p></div>
+    </article>
+
+    <!-- G4 -->
+    <article class="opt opt--ggj">
+      <div class="stage">
+        <svg class="g4" viewBox="0 0 300 280" aria-hidden="true">
+          <polygon class="burst" points="150,8 160,40 192,22 172,52 206,62 170,70 184,100 156,80 140,108 138,76 104,86 128,62 96,44 132,46 126,14 144,40" fill="#fff4cc" stroke="#ffcc00" stroke-width="3" stroke-linejoin="round"/>
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <path d="M8 282 C10 205 40 152 76 148 C110 152 128 196 132 282 Z" fill="#ffcc00"/>
+            <ellipse cx="52" cy="130" rx="9" ry="16" fill="#e8409a"/>
+            <circle cx="76" cy="118" r="21" fill="#fff"/>
+            <path d="M55 120 C52 96 78 88 97 106 C86 104 72 106 60 122 Z" fill="#e8409a"/>
+            <path d="M170 282 C174 200 200 152 236 148 C272 152 294 204 296 282 Z" fill="#e8409a"/>
+            <path d="M214 282 L218 164 Q236 156 254 164 L258 282 Z" fill="#171938"/>
+            <circle cx="236" cy="116" r="21" fill="#fff"/>
+            <path d="M215 114 C214 90 258 88 257 112 C248 104 236 102 226 104 C222 106 218 110 215 114 Z" fill="#5b35d5"/>
+          </g>
+          <g fill="#171938"><circle cx="82" cy="120" r="2.2"/><circle cx="91" cy="119" r="2.2"/><circle cx="225" cy="119" r="2.2"/><circle cx="234" cy="119" r="2.2"/></g>
+          <g fill="none" stroke="#171938" stroke-width="2" stroke-linecap="round"><path d="M83 128 q5 4 9 0"/><path d="M224 127 q5 4 9 0"/></g>
+          <!-- back arms -->
+          <g class="arm" style="--down:-28deg;transform-origin:100px 172px">
+            <path d="M100 172 L126 82" stroke="#171938" stroke-width="22" stroke-linecap="round"/><path d="M100 172 L126 82" stroke="#ffcc00" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="128" cy="72" rx="11" ry="14" transform="rotate(22 128 72)" fill="#fff" stroke="#171938" stroke-width="3"/>
+          </g>
+          <g class="arm" style="--down:28deg;transform-origin:212px 170px;animation-delay:.15s">
+            <path d="M212 170 L176 80" stroke="#171938" stroke-width="22" stroke-linecap="round"/><path d="M212 170 L176 80" stroke="#e8409a" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="174" cy="70" rx="11" ry="14" transform="rotate(-28 174 70)" fill="#fff" stroke="#171938" stroke-width="3"/>
+          </g>
+          <g stroke="#171938" stroke-width="3" stroke-linejoin="round">
+            <path d="M36 282 C40 230 72 206 106 204 C140 206 164 232 166 282 Z" fill="#5b35d5"/>
+            <circle cx="104" cy="182" r="23" fill="#171938"/>
+            <path d="M152 282 C156 234 182 212 208 210 C236 212 258 236 260 282 Z" fill="#fff"/>
+            <circle cx="208" cy="188" r="21" fill="#ffcc00"/>
+            <ellipse cx="189" cy="196" rx="5" ry="7" fill="#fff"/>
+          </g>
+          <!-- front arms -->
+          <g class="arm" style="--down:-22deg;transform-origin:112px 214px;animation-delay:.08s">
+            <path d="M112 214 L134 104" stroke="#171938" stroke-width="22" stroke-linecap="round"/><path d="M112 214 L134 104" stroke="#5b35d5" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="136" cy="96" rx="10" ry="13" transform="rotate(10 136 96)" fill="#fff" stroke="#171938" stroke-width="3"/>
+          </g>
+          <g class="arm" style="--down:22deg;transform-origin:204px 218px;animation-delay:.22s">
+            <path d="M204 218 L168 104" stroke="#171938" stroke-width="22" stroke-linecap="round"/><path d="M204 218 L168 104" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+            <ellipse cx="166" cy="96" rx="10" ry="13" transform="rotate(-12 166 96)" fill="#fff" stroke="#171938" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info"><h3><span class="tag">G4</span>Team high-five</h3><p>The current scene, animated: arms wind back, then swing in one after another and meet in a burst. Most human of the four, and the closest to your reference image.</p></div>
+    </article>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hero art options, round 3 (scratch) | GGJ 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  SCRATCH PAGE, round 3: new Jumpstart scenes, each shown next to G5 (the chosen jam scene).
+  Not linked from the site. Figures come from figure-kit.js.
+-->
+<style>
+  :root { --ink: #171938; --muted: #4a4d6b; --line: #e8e2d2; --bg: #faf8f2; --purple: #5b35d5; --purple-soft: #ece7ff; --teal: #2fae6a; --teal-ink: #1f7a4d; --teal-soft: #e3f4ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 80px; color: var(--ink); background: var(--bg); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: 2.4rem; }
+  .lede { color: var(--muted); margin: 6px 0 0; max-width: 760px; }
+  .lede a { color: var(--purple); }
+  .pair { margin-top: 32px; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(23,25,56,.06), 0 8px 24px rgba(23,25,56,.08); }
+  .duo { display: grid; grid-template-columns: 1fr 36px 1fr; align-items: center; gap: 8px; padding: 16px; background: linear-gradient(90deg, var(--purple-soft), #fff 50%, var(--teal-soft)); }
+  .stage { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border: 3px solid var(--ink); border-radius: 16px; }
+  .stage--js { border-color: var(--purple); }
+  .stage--ggj { border-color: var(--teal); }
+  .stage svg { display: block; width: 100%; height: 100%; }
+  .arrow svg { width: 100%; }
+  .caps { display: grid; grid-template-columns: 1fr 36px 1fr; gap: 8px; padding: 0 16px 12px; font-size: .85rem; font-weight: 700; background: linear-gradient(90deg, var(--purple-soft), #fff 50%, var(--teal-soft)); }
+  .caps span:first-child { color: var(--purple); } .caps span:last-child { color: var(--teal-ink); text-align: right; }
+  .info { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
+  .info h3 { font-size: 1.2rem; }
+  .info p { margin: 4px 0 0; color: var(--muted); }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font: 800 .75rem Inter, sans-serif; letter-spacing: .05em; color: #fff; background: var(--purple); border-radius: 6px; vertical-align: 3px; }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+  @media (max-width: 700px) { .duo, .caps { grid-template-columns: 1fr; } .arrow { display: none; } .caps span:last-child { text-align: left; } }
+
+  .pop { transform-box: fill-box; transform-origin: center; }
+  /* shared: staggered pop-in, used by G5 and J8 */
+  .on { animation: on 6s ease-out infinite; animation-delay: var(--d); }
+  @keyframes on { 0%, 6% { transform: scale(0); opacity: 0; } 12% { transform: scale(1.2); opacity: 1; } 16%, 78% { transform: scale(1); opacity: 1; } 88%, 100% { transform: scale(0); opacity: 0; } }
+  .g5 .link { stroke-dasharray: 2 7; animation: flow .8s linear infinite, fade 6s ease-out infinite; animation-delay: 0s, var(--d); }
+  @keyframes flow { to { stroke-dashoffset: -9; } }
+  @keyframes fade { 0%, 8% { opacity: 0; } 14%, 78% { opacity: 1; } 88%, 100% { opacity: 0; } }
+  .point { animation: point 1.6s ease-in-out infinite alternate; }
+  @keyframes point { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
+
+  /* J10 Ask a mentor */
+  .j10 .c1 { animation: j10-c1 6s ease-out infinite; }
+  .j10 .c2 { animation: j10-c2 6s ease-out infinite; }
+  .j10 .c3 { animation: j10-c3 6s ease-out infinite; }
+  @keyframes j10-c1 { 0%, 4% { transform: scale(0); } 9% { transform: scale(1.12); } 12%, 90% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  @keyframes j10-c2 { 0%, 20% { transform: scale(0); } 25% { transform: scale(1.12); } 28%, 90% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  @keyframes j10-c3 { 0%, 54% { transform: scale(0); } 59% { transform: scale(1.2); } 62%, 90% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+  .j10 .typing { animation: j10-typing 6s linear infinite; }
+  @keyframes j10-typing { 0%, 44% { opacity: 1; } 46%, 100% { opacity: 0; } }
+  .j10 .answer { animation: j10-answer 6s linear infinite; }
+  @keyframes j10-answer { 0%, 44% { opacity: 0; } 48%, 100% { opacity: 1; } }
+  .j10 .dot { animation: j10-dot .9s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes j10-dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+
+  /* J12 Passing the spark: flight keyframes are generated by the script */
+  .j12 .spark { transform: translate(164px, 66px); animation: j12-fly 8s ease-in-out infinite; }
+  .j12 .k { animation: 8s ease-out infinite; }
+
+  /* J13 Building it together */
+  .j13 .blk { animation: 6s cubic-bezier(.3,1.4,.6,1) infinite; }
+  .j13 .b1 { animation-name: j13-b1; } .j13 .b2 { animation-name: j13-b2; } .j13 .b3 { animation-name: j13-b3; } .j13 .b4 { animation-name: j13-b4; }
+  @keyframes j13-b1 { 0%, 2% { transform: translateY(-240px); opacity: 0; } 12%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j13-b2 { 0%, 14% { transform: translateY(-240px); opacity: 0; } 24%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j13-b3 { 0%, 26% { transform: translateY(-240px); opacity: 0; } 36%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes j13-b4 { 0%, 38% { transform: translateY(-240px); opacity: 0; } 48%, 86% { transform: none; opacity: 1; } 94%, 100% { opacity: 0; } }
+  .j13 .flag { transform-box: fill-box; transform-origin: 0 100%; animation: j13-flag 6s ease-out infinite; }
+  @keyframes j13-flag { 0%, 50% { transform: scaleY(0); } 58%, 86% { transform: scaleY(1); } 94%, 100% { transform: scaleY(0); } }
+  .j13 .cheer { animation: j13-cheer 6s ease-out infinite; }
+  @keyframes j13-cheer { 0%, 56% { transform: scale(0); } 62% { transform: scale(1.25); } 66%, 86% { transform: scale(1); } 94%, 100% { transform: scale(0); } }
+  .j13 .reach { animation: j13-reach 1.5s ease-in-out infinite alternate; }
+  @keyframes j13-reach { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<script src="figure-kit.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jumpstart options, round 3</h1>
+  <p class="lede">G5 (Team table) is the jam pick, so each new Jumpstart scene is shown next to it, the way they'd sit together in the hero. All four keep the subjects abstract. <a href="hero-art-options-2.html">Round 2</a> · <a href="hero-art-options.html">Round 1</a></p>
+  <div id="pairs"></div>
+</div>
+
+<script>
+const arrowSvg = `<svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 12 H26" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><path d="M23 5 L32 12 L23 19" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* ---------------- J8 Lesson at the table ---------------- */
+const j8 = svg(`<g class="j8">
+  <rect x="92" y="8" width="136" height="82" rx="10" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <path d="M92 18 a10 10 0 0 1 10 -10 H218 a10 10 0 0 1 10 10 V22 H92 Z" fill="${P}" stroke="${INK}" stroke-width="3"/>
+  <rect x="106" y="32" width="56" height="6" rx="3" fill="${"#ece7ff"}"/><rect x="106" y="44" width="72" height="6" rx="3" fill="#ece7ff"/><rect x="106" y="56" width="44" height="6" rx="3" fill="#ece7ff"/>
+  <g transform="translate(202 47) scale(1.1)">${ICON.star(Y)}</g>
+  ${[133, 151, 169, 187].map(x => `<circle cx="${x}" cy="77" r="5" fill="${SOFT}" stroke="${INK}" stroke-width="2"/>`).join("")}
+  ${[133, 151, 169, 187].map((x, i) => `<circle class="pop on" style="--d:${i * .7}s" cx="${x}" cy="77" r="5" fill="${P}" stroke="${INK}" stroke-width="2"/>`).join("")}
+  ${person({ x: 272, y: 86, s: .95, shirt: P, hair: BROWN, style: "side", glasses: true, look: -4, arms: [[-24, 44, -48, -8, P, "point"]] })}
+  ${person({ x: 44, y: 152, s: .6, shirt: C, hair: INK, style: "cap", look: 2 })}
+  ${person({ x: 118, y: 152, s: .6, shirt: R, hair: Y, style: "bun", look: 1 })}
+  ${person({ x: 192, y: 152, s: .6, shirt: K, hair: BROWN, style: "curly", look: -1 })}
+  ${[44, 118, 192].map((x, i) => bubble(x, 110, 14, ICON.bulb(), "on", `--d:${.35 + i * .7}s`)).join("")}
+  ${[44, 118, 192].map(x => `<rect x="${x - 22}" y="170" width="44" height="28" rx="4" fill="${SOFT}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="184" r="3.5" fill="${P}"/>`).join("")}
+  <rect x="-10" y="196" width="340" height="60" fill="${CREAM}" stroke="${INK}" stroke-width="3"/>
+</g>`);
+
+/* ---------------- J10 Ask a mentor ---------------- */
+const j10 = svg(`<g class="j10">
+  <defs><clipPath id="j10-chip"><circle cx="286" cy="140" r="21"/></clipPath></defs>
+  ${person({ x: 88, y: 118, s: .95, shirt: C, hair: INK, style: "bun", look: 4 })}
+  <rect x="56" y="142" width="64" height="50" rx="5" fill="${SOFT}" stroke="${INK}" stroke-width="3"/><circle cx="88" cy="167" r="4" fill="${P}"/>
+  <rect x="-10" y="192" width="340" height="60" fill="${CREAM}" stroke="${INK}" stroke-width="3"/>
+  <g class="pop c1">
+    <rect x="150" y="18" width="118" height="36" rx="14" fill="#ffe7dc" stroke="${INK}" stroke-width="3"/>
+    <text x="168" y="43" text-anchor="middle" font-size="20" fill="#c2410c">?</text>
+    <rect x="182" y="28" width="70" height="5" rx="2.5" fill="${C}" opacity=".55"/><rect x="182" y="39" width="46" height="5" rx="2.5" fill="${C}" opacity=".55"/>
+  </g>
+  <g class="pop c2">
+    <rect x="172" y="66" width="132" height="44" rx="14" fill="${P}" stroke="${INK}" stroke-width="3"/>
+    <g class="typing" opacity="0">${[0, 1, 2].map(i => `<circle class="dot" style="--d:${i * .15}s" cx="${222 + i * 14}" cy="88" r="4" fill="#fff"/>`).join("")}</g>
+    <g class="answer"><rect x="186" y="79" width="80" height="5" rx="2.5" fill="#fff"/><rect x="186" y="91" width="58" height="5" rx="2.5" fill="#fff"/><g transform="translate(286 89) scale(.85)">${ICON.bulb()}</g></g>
+  </g>
+  <g clip-path="url(#j10-chip)"><circle cx="286" cy="140" r="21" fill="#ece7ff"/>${person({ x: 286, y: 136, s: .5, shirt: P, hair: GREY, style: "buzz", glasses: true, look: -2 })}</g>
+  <circle cx="286" cy="140" r="21" fill="none" stroke="${INK}" stroke-width="3"/>
+  <circle cx="301" cy="155" r="5" fill="${G}" stroke="${INK}" stroke-width="2"/>
+  <g class="pop c3"><rect x="150" y="124" width="46" height="30" rx="12" fill="#ffe7dc" stroke="${INK}" stroke-width="3"/><g transform="translate(173 140)">${ICON.heart(K)}</g></g>
+</g>`);
+
+/* ---------------- J12 Passing the spark ---------------- */
+const j12 = svg(`<g class="j12">
+  <rect x="-10" y="198" width="340" height="60" fill="#ece7ff" stroke="${INK}" stroke-width="3"/>
+  ${person({ x: 78, y: 92, s: 1, shirt: P, hair: GREY, style: "buzz", glasses: true, look: 4, arms: [[26, 46, 62, 40, P]] })}
+  ${person({ x: 244, y: 104, s: .9, shirt: C, hair: BROWN, style: "curly", look: -4, arms: [[-26, 46, -62, 40, C]] })}
+  ${[0, 1, 2, 3].map(i => `<g transform="translate(${226 + i * 24} 24)">${ICON.star("#fff")}</g>`).join("")}
+  ${[0, 1, 2, 3].map(i => `<g class="pop k k${i}"><g transform="translate(${226 + i * 24} 24)">${ICON.star(Y)}</g></g>`).join("")}
+  <g font-size="8" fill="${P}" text-anchor="middle">${["MON", "TUE", "WED", "THU"].map((d, i) => `<text x="${226 + i * 24}" y="46">${d}</text>`).join("")}</g>
+  <g class="spark"><circle r="15" fill="${Y}" opacity=".35"/>${ICON.star(Y)}</g>
+</g>`);
+// Four flights per 8s loop (one per workshop), then a rest with all four stars shown.
+(function () {
+  const from = [140, 118], peak = [164, 64], to = [188, 122], t = (x, y, s, o) => `transform: translate(${x}px, ${y}px) scale(${s}); opacity: ${o};`;
+  let fly = "", stars = "";
+  for (let i = 0; i < 4; i++) {
+    const a = i * 20;
+    fly += `${a}% { ${t(...from, .5, 0)} } ${a + 2}% { ${t(...from, 1, 1)} } ${a + 10}% { ${t(...peak, 1, 1)} } ${a + 17}% { ${t(...to, 1, 1)} } ${a + 19}% { ${t(...to, .3, 0)} } `;
+    stars += `@keyframes j12-k${i} { 0%, ${a + 16}% { transform: scale(0); } ${a + 18}% { transform: scale(1.3); } ${a + 20}%, 94% { transform: scale(1); } 100% { transform: scale(0); } } .j12 .k${i} { animation-name: j12-k${i}; } `;
+  }
+  fly += `80%, 100% { ${t(...from, .5, 0)} }`;
+  const st = document.createElement("style");
+  st.textContent = `@keyframes j12-fly { ${fly} } ${stars} @media (prefers-reduced-motion: reduce) { .j12 .spark, .j12 .k { animation: none !important; } }`;
+  document.head.appendChild(st);
+})();
+
+/* ---------------- J13 Building it together ---------------- */
+const j13 = svg(`<g class="j13">
+  ${person({ x: 58, y: 124, s: .85, shirt: C, hair: K, style: "pony", look: 4, arms: [[26, 44, 62, 30, C, "reach"]] })}
+  ${person({ x: 262, y: 116, s: .85, shirt: P, hair: INK, style: "side", glasses: true, look: -4, arms: [[-26, 44, -58, 52, P]] })}
+  <g stroke="${INK}" stroke-width="3" stroke-linejoin="round">
+    <g class="blk b1"><rect x="110" y="176" width="100" height="36" rx="9" fill="#4b2bd1"/><text x="160" y="199" text-anchor="middle" font-size="13" fill="#fff" stroke="none">MON</text></g>
+    <g class="blk b2"><rect x="116" y="139" width="92" height="36" rx="9" fill="${P}" transform="rotate(-3 162 157)"/><text x="162" y="162" text-anchor="middle" font-size="13" fill="#fff" stroke="none">TUE</text></g>
+    <g class="blk b3"><rect x="112" y="102" width="88" height="36" rx="9" fill="#7c5cff" transform="rotate(2 156 120)"/><text x="156" y="125" text-anchor="middle" font-size="13" fill="#fff" stroke="none">WED</text></g>
+    <g class="blk b4"><rect x="120" y="65" width="80" height="36" rx="9" fill="#ece7ff" transform="rotate(-2 160 83)"/><text x="160" y="88" text-anchor="middle" font-size="13" fill="${P}" stroke="none">THU</text></g>
+    <g class="flag"><path d="M160 64 V28" fill="none"/><path d="M160 30 L190 37 L160 46 Z" fill="${G}"/></g>
+  </g>
+  ${bubble(222, 30, 14, ICON.star(Y), "cheer")}
+  <rect x="-10" y="212" width="340" height="40" fill="#ece7ff" stroke="${INK}" stroke-width="3"/>
+</g>`);
+
+const pairs = [
+  { id: "J8", js: j8, title: "Lesson at the table", text: "A mentor teaches from a shared screen while three learners follow along on laptops. Four progress dots fill one per workshop, and light bulbs pop over the learners. It mirrors G5 almost exactly: the same table and the same screen, first for learning, then for building." },
+  { id: "J10", js: j10, title: "Ask a mentor", text: "A learner at a laptop asks a question. A mentor (avatar with an online dot) types and answers with a light bulb, and the learner sends back a heart. It shows the help you get between workshops too, since instructors answer questions on Discord." },
+  { id: "J12", js: j12, title: "Passing the spark", text: "A mentor tosses a glowing star to a learner four times, and a MON–THU star counter fills up. Simple and warm: someone experienced handing you something you keep." },
+  { id: "J13", js: j13, title: "Building it together", text: "A learner stacks the MON–THU blocks while a mentor steadies the tower. At the top a green flag goes up, handing off to the jam color. It's learning by doing, with support." }
+];
+document.getElementById("pairs").innerHTML = pairs.map(p => `
+  <article class="pair">
+    <div class="duo"><div class="stage stage--js">${p.js}</div><div class="arrow">${arrowSvg}</div><div class="stage stage--ggj">${g5Scene()}</div></div>
+    <div class="caps"><span>Jumpstart · Jan 25–28</span><span></span><span>Global Game Jam · Jan 29–31</span></div>
+    <div class="info"><h3><span class="tag">${p.id}</span>${p.title}</h3><p>${p.text}</p></div>
+  </article>`).join("");
+</script>
+</body>
+</html>

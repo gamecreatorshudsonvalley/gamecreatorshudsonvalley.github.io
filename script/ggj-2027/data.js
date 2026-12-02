@@ -11,8 +11,23 @@
  *     (or similar) and never produce empty or broken links.
  *   - Never fill in a value that has not been confirmed by organizers.
  *   - URLs must start with https://, http://, or mailto:. Anything else is
- *     treated as missing.
+ *     treated as missing. Exception: in-page "#placeholder" anchors (see the
+ *     registration placeholders below) are kept as links.
  */
+
+/* ======================================================================
+ * REGISTRATION LINKS: EDIT THESE TWO LINES WHEN REGISTRATION OPENS
+ * ----------------------------------------------------------------------
+ * Every registration button and link on ggj-2027.html reads from these.
+ * Replace each "#TODO-..." value with the real https:// URL.
+ *   WORKSHOP_REGISTRATION_URL  Jumpstart workshops (Mon-Thu, Jan 25-28)
+ *   GGJ_REGISTRATION_URL       Our Global Game Jam site on globalgamejam.org
+ *                              (Fri-Sun, Jan 29-31). Opens in a new tab.
+ * Set a value to null to show the buttons as "unavailable" instead.
+ * ====================================================================== */
+var WORKSHOP_REGISTRATION_URL = "#TODO-workshop-registration";
+var GGJ_REGISTRATION_URL = "#TODO-ggj-registration";
+
 window.GGJ2027_DATA = {
 
   /* ------------------------------------------------------------------
@@ -22,10 +37,8 @@ window.GGJ2027_DATA = {
     name: "Global Game Jam Jumpstart 2027",
     shortName: "GGJ Jumpstart",
     headline: "Never Made a Game? Make One With Us.",
-    tagline: "Go from complete beginner to game jam contributor in one week.",
-    intro: "Learn practical game development skills through free, hands-on workshops. Meet local creators, get guidance from experienced developers, and put your new skills to work at Global Game Jam.",
-    closer: "No experience necessary. Just bring your curiosity.",
-    keyMessage: "You don't need to know how to make games to help make one.",
+    tagline: "Four free beginner classes, Monday to Thursday (Jan 25–28), get you ready for Global Game Jam that weekend (Jan 29–31).",
+    closer: "Free, with no experience needed. Workshops and the jam each have their own registration.",
     location: {
       name: "Mount Saint Mary College",
       city: "Newburgh, NY"
@@ -51,8 +64,9 @@ window.GGJ2027_DATA = {
     discordGgjChannel: null,
     // Official Global Game Jam site (general info about the worldwide event).
     globalGameJam: "https://globalgamejam.org/",
-    // TODO: GGJ 2027 site registration URL. Leave null until registration opens.
-    jamRegistration: null,
+    // Registration links. Set them at the top of this file, not here.
+    workshopRegistration: WORKSHOP_REGISTRATION_URL,
+    ggjRegistration: GGJ_REGISTRATION_URL,
     // TODO: "Get Involved" form or page for instructors, mentors, and supporters.
     // While null, the CTA falls back to the Discord invite.
     getInvolved: null,
@@ -85,61 +99,7 @@ window.GGJ2027_DATA = {
     pendingStatement: "We're confirming participation requirements with our venue and organizers. More details will be announced before registration opens."
   },
 
-  /* ------------------------------------------------------------------
-   * What is Jumpstart? (and how it differs from Global Game Jam)
-   * ------------------------------------------------------------------ */
-  about: {
-    summary: "Jumpstart is a free week of beginner-friendly workshops built to remove the experience barrier. Each hands-on session gives you a practical skill you can bring to a game team. Then you put it to work at Global Game Jam.",
-    jumpstart: {
-      title: "Jumpstart Workshops",
-      points: [
-        "Beginner-focused. No experience needed",
-        "Independent sessions, about an hour each",
-        "Designed mainly for college students. Other aspiring game developers are welcome, subject to participation policies"
-      ]
-    },
-    jam: {
-      title: "Global Game Jam",
-      points: [
-        "A worldwide weekend of making games in teams",
-        "Welcomes game developers of all experience levels",
-        "Our site is hosted at Mount Saint Mary College"
-      ]
-    }
-  },
-
-  /* ------------------------------------------------------------------
-   * Learning journey (four stages)
-   * ------------------------------------------------------------------ */
-  journey: [
-    {
-      id: "discover",
-      title: "Discover",
-      summary: "Explore the different roles involved in game development.",
-      detail: "Programming, art, music, writing, and design all provide opportunities to contribute.",
-      roles: ["Programming", "Art", "Music", "Writing", "Design"]
-    },
-    {
-      id: "learn",
-      title: "Learn",
-      summary: "Attend independent, beginner-friendly workshops.",
-      detail: "Each session aims to take you from zero experience to a practical skill you can contribute to a game in about an hour. Attend one workshop or several. There are no prerequisites."
-    },
-    {
-      id: "connect",
-      title: "Connect",
-      summary: "Meet local game developers, instructors, and fellow participants.",
-      detail: "Join the GCHV Discord community, take part in mentorship opportunities, and find potential teammates. Workshop instructors will answer questions on Discord."
-    },
-    {
-      id: "create",
-      title: "Create",
-      summary: "Join Global Game Jam at Mount Saint Mary College.",
-      detail: "Apply your new skills, join a team, collaborate with experienced creators, and help build a game over the weekend."
-    }
-  ],
-
-  // One short message. Shown once per page, inside the learning journey.
+  // One short message. Shown once per page, under the Upcoming Workshops week strip.
   aiMessage: {
     text: "AI can help you get started. Your creativity makes the game yours.",
     note: "Optional. No AI tools or paid subscriptions are required to participate."
@@ -330,7 +290,7 @@ window.GGJ2027_DATA = {
   faq: [
     {
       q: "What is Global Game Jam Jumpstart?",
-      a: "A week of free, beginner-friendly workshops that help newcomers build practical game development skills before Global Game Jam. Jumpstart is designed mainly for college students, though other aspiring game developers are welcome, subject to participation policies."
+      a: "A week of free, beginner-friendly workshops that help newcomers build practical game development skills before Global Game Jam. Jumpstart is open to anyone who is interested in game dev skills."
     },
     {
       q: "Do I need experience?",

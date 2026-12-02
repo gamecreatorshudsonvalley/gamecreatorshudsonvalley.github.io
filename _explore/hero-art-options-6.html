@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hero art options, round 6: launch and springboard (scratch) | GGJ 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  SCRATCH PAGE, round 6. Days and content are kept apart in every scene:
+    - Days (MON-THU) are a timeline: lights, a countdown, marks or a track. They are always purple.
+    - Content (Code, Art, Design, Music) is shown all at once as cargo or a toolkit, never in a sequence.
+  Not linked from the site. Labels are SVG text here; the final version would use HTML text.
+-->
+<style>
+  :root { --ink: #171938; --muted: #4a4d6b; --line: #e8e2d2; --bg: #faf8f2; --purple: #5b35d5; --purple-soft: #ece7ff; --teal-ink: #1f7a4d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 80px; color: var(--ink); background: var(--bg); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.6rem; margin: 56px 0 0; }
+  .lede, .sub { color: var(--muted); margin: 6px 0 0; max-width: 780px; }
+  .lede a { color: var(--purple); }
+  .rule { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; max-width: 780px; font-size: .95rem; }
+  .rule div { padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .rule b { display: block; }
+  .opt { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(23,25,56,.06), 0 8px 24px rgba(23,25,56,.08); }
+  .stage { aspect-ratio: 4 / 3; overflow: hidden; background: radial-gradient(900px 500px at 100% 0%, var(--purple-soft), transparent 60%), radial-gradient(600px 400px at 0% 100%, #fff4cc, transparent 60%), #faf8f2; }
+  .stage svg { display: block; width: 100%; height: 100%; }
+  .info { padding: 24px; border-left: 1px solid var(--line); }
+  .info h3 { font-size: 1.3rem; }
+  .info p { margin: 8px 0 0; color: var(--muted); }
+  .info dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: .92rem; }
+  .info dt { font-weight: 700; }
+  .info dd { margin: 0; color: var(--muted); }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font: 800 .75rem Inter, sans-serif; letter-spacing: .05em; color: #fff; background: var(--ink); border-radius: 6px; vertical-align: 3px; }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+  @media (max-width: 820px) { .opt { grid-template-columns: 1fr; } .info { border-left: 0; border-top: 1px solid var(--line); } .rule { grid-template-columns: 1fr; } }
+
+  .pop { transform-box: fill-box; transform-origin: center; }
+  .flow { animation: flow .8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+  .flicker { transform-box: fill-box; transform-origin: 50% 0; animation: flicker .14s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scaleY(.85); } to { transform: scaleY(1.1); } }
+  .bob { animation: bob .22s ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(-3px); } }
+  .anim { animation-duration: var(--dur); animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+
+  /* Module sway for the orbit scene */
+  .sway { transform-box: view-box; transform-origin: 100px 320px; animation: sway var(--t) ease-in-out infinite alternate; }
+  .upright { transform-box: fill-box; transform-origin: center; animation: sway-back var(--t) ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  @keyframes sway-back { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<script src="figure-kit.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Launch and springboard, round 6</h1>
+  <p class="lede">The three launch ideas reworked so days and content never line up, plus four new springboard options. <a href="hero-art-options-5.html">Round 5</a></p>
+  <div class="rule">
+    <div><b>Days = a timeline (purple)</b>MON–THU appear as lights, a countdown, marks or a track. They light up in order.</div>
+    <div><b>Content = a toolkit (all at once)</b>Code, Art, Design and Music show together as cargo or a toolkit, never in a sequence, so no day is tied to a subject.</div>
+  </div>
+
+  <h2>Launch, revised</h2>
+  <div id="launch"></div>
+  <h2>Springboard</h2>
+  <p class="sub">The week is the run-up and the springboard is the jam. Every option ends by sending something into the game window.</p>
+  <div id="spring"></div>
+</div>
+
+<script>
+const GINK = "#1f7a4d", PSOFT = "#ece7ff";
+const DAYS = ["MON", "TUE", "WED", "THU"];
+const DISC = { code: { c: R, label: "Code" }, art: { c: C, label: "Art" }, design: { c: Y, label: "Design" }, music: { c: K, label: "Music" } };
+const KINDS = Object.keys(DISC);
+const css = [];
+const kf = (name, frames) => css.push(`@keyframes ${name} { ${frames.map(([p, s]) => `${p} { ${s} }`).join(" ")} }`);
+const rule = s => css.push(s);
+
+const patterns = pre => `<defs>
+  <pattern id="${pre}-code" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M7 4 L3 8 L7 12 M13 4 L17 8 L13 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></pattern>
+  <pattern id="${pre}-art" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#fff" opacity=".75"/><circle cx="11" cy="10" r="1.6" fill="#fff" opacity=".75"/></pattern>
+  <pattern id="${pre}-design" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5 H12 M.5 0 V12" stroke="${INK}" stroke-width="1.2" opacity=".35" fill="none"/></pattern>
+  <pattern id="${pre}-music" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q3 0 6 6 T12 6 T18 6 T24 6" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></pattern>
+  <pattern id="${pre}-week" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V12" stroke="#fff" stroke-width="3" opacity=".22"/></pattern>
+</defs>`;
+const disc = (pre, kind, tag, attrs) =>
+  `<${tag} ${attrs} fill="${DISC[kind].c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><${tag} ${attrs} fill="url(#${pre}-${kind})"/>`;
+// Toolkit: all four disciplines together, with labels. Horizontal row.
+const toolkit = (pre, x, y, title = "TOOLKIT") => `<g>
+  <rect x="${x}" y="${y}" width="248" height="54" rx="12" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <text x="${x + 12}" y="${y + 17}" font-size="9" fill="#4a4d6b" letter-spacing="1">${title}</text>
+  ${KINDS.map((k, i) => `${disc(pre, k, "rect", `x="${x + 12 + i * 58}" y="${y + 24}" width="18" height="18" rx="5"`)}<text x="${x + 34 + i * 58}" y="${y + 37}" font-size="9" fill="${INK}">${DISC[k].label}</text>`).join("")}
+</g>`;
+const flame = (cls = "") => `<g class="${cls}"><g class="flicker"><path d="M-9 0 Q0 30 9 0 Z" fill="${Y}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 0 Q0 16 4 0 Z" fill="${C}"/></g></g>`;
+const rocketSmall = () => `
+  <path d="M-12 0 V-34 C-12 -46 0 -58 0 -58 C0 -58 12 -46 12 -34 V0 Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <circle cy="-32" r="5.5" fill="${G}" stroke="${INK}" stroke-width="2.5"/>
+  <path d="M-12 -12 L-22 2 H-12 Z M12 -12 L22 2 H12 Z" fill="${G}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const gameWindow = (x, y, w, h) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <path d="M${x} ${y + 14} a14 14 0 0 1 14 -14 H${x + w - 14} a14 14 0 0 1 14 14 V${y + 26} H${x} Z" fill="${INK}"/>
+  <circle cx="${x + 16}" cy="${y + 13}" r="4" fill="${C}"/><circle cx="${x + 29}" cy="${y + 13}" r="4" fill="${Y}"/><circle cx="${x + 42}" cy="${y + 13}" r="4" fill="${G}"/>
+  <rect x="${x + 14}" y="${y + h - 24}" width="${w * .45}" height="9" rx="3" fill="${GINK}"/>
+  <rect x="${x + w * .58}" y="${y + h - 42}" width="${w * .3}" height="9" rx="3" fill="${GINK}"/>
+  <circle cx="${x + w * .66}" cy="${y + h - 56}" r="5.5" fill="${Y}" stroke="${INK}" stroke-width="2"/><circle cx="${x + w * .8}" cy="${y + h - 63}" r="5.5" fill="${Y}" stroke="${INK}" stroke-width="2"/>`;
+const ggjLabel = (x, y, anchor = "middle", pre = "") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" fill="${GINK}">${pre}Global Game Jam</text><text x="${x}" y="${y + 16}" text-anchor="${anchor}" font-size="11" fill="${GINK}" font-weight="600">Jan 29–31</text>`;
+const jsLabel = (x, y, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" fill="${P}">Jumpstart</text><text x="${x}" y="${y + 15}" text-anchor="${anchor}" font-size="10" fill="${P}" font-weight="600">Jan 25–28</text>`;
+const burst = (cx, cy, r, cls) => {
+  const pts = [];
+  for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, rr = i % 2 ? r * .55 : r; pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`); }
+  return `<polygon class="pop ${cls}" points="${pts.join(" ")}" fill="${CREAM}" stroke="${Y}" stroke-width="3" stroke-linejoin="round"/>`;
+};
+const hero = () => `<rect x="-14" y="-30" width="28" height="30" rx="9" fill="${C}" stroke="${INK}" stroke-width="3"/><circle cx="-4" cy="-18" r="2.5" fill="${INK}"/><circle cx="5" cy="-18" r="2.5" fill="${INK}"/>`;
+// "Comes on at p% and stays until the loop resets": opacity or scale.
+const onAt = (name, p, end = 92, prop = "opacity") => {
+  const off = prop === "opacity" ? "opacity: 0;" : "transform: scale(0);", on = prop === "opacity" ? "opacity: 1;" : "transform: scale(1);", over = prop === "opacity" ? "opacity: 1;" : "transform: scale(1.25);";
+  kf(name, [["0%", off], [`${Math.max(p - 2, 0)}%`, off], [`${p}%`, over], [`${p + 3}%`, on], [`${end}%`, on], [`${end + 5}%, 100%`, off]]);
+};
+
+/* =============== L1 Rocket + countdown lights =============== */
+DAYS.forEach((d, i) => onAt(`l1-light${i}`, 8 + i * 10));
+kf("l1-flame", [["0%, 46%", "opacity: 0; transform: scaleY(.2);"], ["52%, 92%", "opacity: 1; transform: scaleY(1);"], ["97%, 100%", "opacity: 0;"]]);
+kf("l1-shake", [["0%, 48%", "transform: none;"], ["50%", "transform: translateX(-1.5px);"], ["52%", "transform: translateX(1.5px);"], ["54%", "transform: translateX(-1.5px);"], ["56%, 100%", "transform: none;"]]);
+onAt("l1-trail", 58); onAt("l1-label", 66, 92, "scale");
+kf("l1-glow", [["0%, 62%", "opacity: 0;"], ["68%", "opacity: .6;"], ["74%, 92%", "opacity: .3;"], ["97%, 100%", "opacity: 0;"]]);
+const lights = [40, 70, 100, 130];
+const L1 = svg(`<g>${patterns("l1")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  ${jsLabel(88, 192)}
+  <rect x="22" y="214" width="134" height="58" rx="12" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  ${lights.map(x => `<circle cx="${x + 1}" cy="236" r="9" fill="${SOFT}" stroke="${INK}" stroke-width="2.5"/>`).join("")}
+  ${lights.map((x, i) => `<g class="pop anim" style="--dur:8s;animation-name:l1-light${i}"><circle cx="${x + 1}" cy="236" r="14" fill="${P}" opacity=".25"/><circle cx="${x + 1}" cy="236" r="9" fill="${P}" stroke="${INK}" stroke-width="2.5"/></g>`).join("")}
+  <g font-size="9" fill="${P}" text-anchor="middle">${DAYS.map((d, i) => `<text x="${lights[i] + 1}" y="262">${d}</text>`).join("")}</g>
+  <path d="M156 254 C176 254 160 326 176 326" fill="none" stroke="${P}" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <rect x="164" y="320" width="92" height="14" rx="3" fill="${INK}"/>
+  <g transform="translate(210 320)"><g class="anim" style="--dur:8s;animation-name:l1-flame;transform-box:fill-box;transform-origin:50% 0">${flame()}</g></g>
+  <g class="anim" style="--dur:8s;animation-name:l1-shake">
+    <path d="M182 276 L152 318 H176 Z M238 276 L268 318 H244 Z" fill="${G}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    ${disc("l1", "code", "path", `d="M182 270 H238 L246 318 H174 Z"`)}
+    ${disc("l1", "art", "rect", `x="178" y="222" width="64" height="48"`)}
+    ${disc("l1", "design", "rect", `x="178" y="174" width="64" height="48"`)}<circle cx="210" cy="198" r="10" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    ${disc("l1", "music", "path", `d="M178 174 C178 138 196 118 210 104 C224 118 242 138 242 174 Z"`)}
+  </g>
+  <g font-size="10" fill="${INK}"><text x="262" y="300">Code</text><text x="250" y="250">Art</text><text x="250" y="202">Design</text><text x="246" y="146">Music</text></g>
+  <path class="flow anim" style="--dur:8s;animation-name:flow,l1-trail;animation-duration:.8s,8s;animation-timing-function:linear,ease-out" d="M210 96 C206 36 264 22 306 62" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <rect class="anim" style="--dur:8s;animation-name:l1-glow" x="296" y="42" width="176" height="128" rx="20" fill="${G}" opacity=".3"/>
+  ${gameWindow(304, 50, 160, 112)}
+  <g class="pop anim" style="--dur:8s;animation-name:l1-label">${ggjLabel(384, 190, "middle", "Liftoff · ")}</g>
+</g>`, "0 0 480 360");
+
+/* =============== L2 Countdown gantry with payload =============== */
+const tower = { top: 146 };
+const panels = [300, 250, 200, 150];
+panels.forEach((y, i) => kf(`l2-panel${i}`, [["0%", "transform: translateX(-60px); opacity: 0;"], [`${i * 8}%`, "transform: translateX(-60px); opacity: 0;"], [`${i * 8 + 6}%, 90%`, "transform: none; opacity: 1;"], ["96%, 100%", "transform: none; opacity: 0;"]]));
+kf("l2-lift", [["0%, 44%", "transform: none; opacity: 1;"], ["58%, 92%", "transform: translateY(-34px); opacity: 1;"], ["96%", "transform: translateY(-34px); opacity: 0;"], ["97%", "transform: none; opacity: 0;"], ["100%", "transform: none; opacity: 1;"]]);
+kf("l2-flame", [["0%, 38%", "opacity: 0; transform: scaleY(.2);"], ["44%, 92%", "opacity: 1; transform: scaleY(1);"], ["96%, 100%", "opacity: 0;"]]);
+onAt("l2-t0", 56, 92, "scale");
+let braces = "";
+for (let y = 334; y > tower.top + 8; y -= 34) braces += `M250 ${y} L290 ${y - 34} M290 ${y} L250 ${y - 34} `;
+const L2 = svg(`<g>${patterns("l2")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  <text x="150" y="354" text-anchor="middle" font-size="12" fill="${P}">Jumpstart · Jan 25–28</text>
+  <g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path d="M250 334 V${tower.top + 6} M290 334 V${tower.top + 6}"/><path d="${braces}" stroke-width="2"/></g>
+  <rect x="234" y="${tower.top}" width="72" height="10" rx="3" fill="${INK}"/>
+  ${panels.map((y, i) => `<g class="anim" style="--dur:8s;animation-name:l2-panel${i};animation-timing-function:cubic-bezier(.3,1.35,.6,1)"><g transform="rotate(${i % 2 ? 3 : -3} 150 ${y})">
+      <path d="M230 ${y} H250" stroke="${INK}" stroke-width="3" stroke-dasharray="3 4"/>
+      <rect x="68" y="${y - 22}" width="164" height="44" rx="10" fill="${P}" stroke="${INK}" stroke-width="3"/><rect x="68" y="${y - 22}" width="164" height="44" rx="10" fill="url(#l2-week)"/>
+      <rect x="80" y="${y - 12}" width="100" height="24" rx="12" fill="#fff" stroke="${INK}" stroke-width="2"/>
+      <text x="130" y="${y + 4.5}" text-anchor="middle" font-size="12" fill="${P}">T-${4 - i} · ${DAYS[i]}</text>
+    </g></g>`).join("")}
+  ${burst(270, 92, 54, "")
+    .replace('class="pop "', `class="pop anim" style="--dur:8s;animation-name:l2-t0"`)}
+  <g class="pop anim" style="--dur:8s;animation-name:l2-t0"><text x="336" y="54" font-size="24" fill="${GINK}">T-0</text>${ggjLabel(336, 74, "start")}</g>
+  <g transform="translate(270 ${tower.top})"><g class="anim" style="--dur:8s;animation-name:l2-lift;animation-timing-function:cubic-bezier(.5,0,.4,1)">
+    <g class="anim" style="--dur:8s;animation-name:l2-flame;transform-box:fill-box;transform-origin:50% 0">${flame()}</g>
+    <path d="M-24 -18 L-38 2 H-24 Z M24 -18 L38 2 H24 Z" fill="${G}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${KINDS.map((k, i) => disc("l2", k, "rect", `x="${-24 + i * 12}" y="-70" width="12" height="70"`)).join("")}
+    <rect x="-24" y="-70" width="48" height="70" fill="none" stroke="${INK}" stroke-width="3"/>
+    <path d="M-24 -70 C-24 -90 0 -102 0 -102 C0 -102 24 -90 24 -70 Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  </g></g>
+  <g transform="translate(320 196)">
+    <text x="0" y="0" font-size="9" fill="#4a4d6b" letter-spacing="1">PAYLOAD</text>
+    ${KINDS.map((k, i) => `${disc("l2", k, "rect", `x="${(i % 2) * 70}" y="${10 + Math.floor(i / 2) * 26}" width="18" height="18" rx="5"`)}<text x="${(i % 2) * 70 + 24}" y="${23 + Math.floor(i / 2) * 26}" font-size="10" fill="${INK}">${DISC[k].label}</text>`).join("")}
+  </g>
+</g>`, "0 0 480 360");
+
+/* =============== L3 Orbit with rim countdown =============== */
+DAYS.forEach((d, i) => onAt(`l3-rim${i}`, 6 + i * 8));
+kf("l3-fly", [
+  ["0%, 38%", "transform: translate(160px, 216px) rotate(30deg); opacity: 1;"],
+  ["47%", "transform: translate(212px, 150px) rotate(40deg);"],
+  ["55%", "transform: translate(272px, 106px) rotate(58deg);"],
+  ["63%", "transform: translate(342px, 78px) rotate(72deg);"],
+  ["71%", "transform: translate(412px, 66px) rotate(84deg); opacity: 1;"],
+  ["74%, 92%", "transform: translate(420px, 64px) rotate(86deg); opacity: 0;"],
+  ["94%", "transform: translate(160px, 216px) rotate(30deg); opacity: 0;"],
+  ["100%", "transform: translate(160px, 216px) rotate(30deg); opacity: 1;"]
+]);
+kf("l3-arrive", [["0%, 68%", "transform: scale(.7); opacity: .35;"], ["74%", "transform: scale(1.15); opacity: 1;"], ["78%, 92%", "transform: scale(1); opacity: 1;"], ["99%, 100%", "transform: scale(.7); opacity: .35;"]]);
+const mods = [
+  { k: "code", r: 160, a: -72, t: "6s", shape: "hex" }, { k: "art", r: 200, a: -42, t: "7.5s", shape: "circle" },
+  { k: "design", r: 240, a: -62, t: "9s", shape: "square" }, { k: "music", r: 280, a: -26, t: "8s", shape: "pill" }
+];
+const modShape = (m, x, y) => {
+  const at = { hex: `path d="M${x - 16} ${y} L${x - 8} ${y - 14} H${x + 8} L${x + 16} ${y} L${x + 8} ${y + 14} H${x - 8} Z"`, circle: `circle cx="${x}" cy="${y}" r="16"`, square: `rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="7"`, pill: `rect x="${x - 22}" y="${y - 12}" width="44" height="24" rx="12"` }[m.shape].split(" ");
+  const tag = at.shift();
+  return disc("l3", m.k, tag, at.join(" "));
+};
+const polar = (r, a) => [100 + r * Math.cos(a * Math.PI / 180), 320 + r * Math.sin(a * Math.PI / 180)];
+const L3 = svg(`<g>${patterns("l3")}
+  ${mods.map(m => `<circle cx="100" cy="320" r="${m.r}" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="4 8" opacity=".45"/>`).join("")}
+  ${mods.map(m => { const [x, y] = polar(m.r, m.a); return `<g class="sway" style="--t:${m.t}"><g class="upright" style="--t:${m.t}">${modShape(m, x, y)}<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="10" fill="${INK}">${DISC[m.k].label}</text></g></g>`; }).join("")}
+  <path class="flow" d="M160 216 C210 120 320 70 420 62" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <circle cx="100" cy="320" r="120" fill="${P}" stroke="${INK}" stroke-width="3"/>
+  <circle cx="40" cy="300" r="12" fill="#4b2bd1"/><circle cx="150" cy="306" r="8" fill="#4b2bd1"/>
+  ${DAYS.map((d, i) => { const [x, y] = polar(98, -128 + i * 16); return `<circle cx="${x}" cy="${y}" r="7" fill="#4b2bd1" stroke="${INK}" stroke-width="2"/>`; }).join("")}
+  ${DAYS.map((d, i) => { const [x, y] = polar(98, -128 + i * 16); return `<circle class="pop anim" style="--dur:7s;animation-name:l3-rim${i}" cx="${x}" cy="${y}" r="7" fill="${Y}" stroke="${INK}" stroke-width="2"/>`; }).join("")}
+  <g font-size="8" fill="#fff" text-anchor="middle">${DAYS.map((d, i) => { const [x, y] = polar(78, -128 + i * 16); return `<text x="${x}" y="${y + 3}">${d}</text>`; }).join("")}</g>
+  <text x="80" y="300" text-anchor="middle" font-size="16" fill="#fff">Jumpstart</text>
+  <text x="80" y="317" text-anchor="middle" font-size="11" fill="${PSOFT}" font-weight="600">Jan 25–28</text>
+  <g transform="rotate(30 160 216)"><rect x="144" y="214" width="32" height="7" rx="2" fill="${INK}"/></g>
+  <g class="pop anim" style="--dur:7s;animation-name:l3-arrive">
+    ${burst(432, 60, 30, "")}
+    <path d="M432 74 V40" stroke="${INK}" stroke-width="3"/><path d="M432 42 L454 49 L432 57 Z" fill="${G}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  ${ggjLabel(470, 112, "end")}
+  <g class="anim" style="--dur:7s;animation-name:l3-fly;transform:translate(160px,216px) rotate(30deg)">${rocketSmall()}</g>
+</g>`, "0 0 480 360");
+
+/* =============== S1 Diving board =============== */
+const S1H = [192, 166, 140, 112];
+(function () {
+  const f = [["0%", "transform: translate(214px, 222px); opacity: 1;"]];
+  S1H.forEach((h, i) => { const t = i * 13; f.push([`${t + 6.5}%`, `transform: translate(214px, ${h}px);`], [`${t + 13}%`, "transform: translate(214px, 222px);"]); });
+  f.push(["56%", "transform: translate(214px, 222px);"], ["64%", "transform: translate(300px, 96px);"], ["74%", "transform: translate(380px, 236px); opacity: 1;"], ["76%, 92%", "transform: translate(380px, 250px); opacity: 0;"], ["94%", "transform: translate(214px, 222px); opacity: 0;"], ["100%", "transform: translate(214px, 222px); opacity: 1;"]);
+  kf("s1-hero", f);
+  const b = [["0%", "transform: none;"]];
+  [0, 13, 26, 39, 52].forEach(t => b.push([`${t + 1}%`, "transform: rotate(4deg);"], [`${t + 4}%`, "transform: none;"]));
+  b.push(["100%", "transform: none;"]);
+  kf("s1-board", b);
+  S1H.forEach((h, i) => onAt(`s1-tick${i}`, i * 13 + 6, 92, "scale"));
+  onAt("s1-splash", 74, 90, "scale");
+})();
+const S1 = svg(`<g>${patterns("s1")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  ${jsLabel(286, 62, "start")}
+  <path d="M244 222 V96" stroke="${P}" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+  ${S1H.map(h => `<path d="M236 ${h - 15} H252" stroke="${P}" stroke-width="3" stroke-linecap="round"/>`).join("")}
+  ${S1H.map((h, i) => `<circle class="pop anim" style="--dur:8s;animation-name:s1-tick${i}" cx="244" cy="${h - 15}" r="6" fill="${P}" stroke="${INK}" stroke-width="2"/>`).join("")}
+  <g font-size="10" fill="${P}">${DAYS.map((d, i) => `<text x="258" y="${S1H[i] - 11}">${d}</text>`).join("")}</g>
+  <rect x="22" y="232" width="50" height="102" rx="6" fill="${P}" stroke="${INK}" stroke-width="3"/>
+  <path d="M34 246 H60 M34 266 H60 M34 286 H60 M34 306 H60" stroke="#fff" stroke-width="3" opacity=".4"/>
+  <polygon points="104,236 92,256 116,256" fill="${INK}"/>
+  <g class="anim" style="--dur:8s;animation-name:s1-board;transform-origin:66px 229px"><rect x="58" y="224" width="176" height="10" rx="5" fill="${Y}" stroke="${INK}" stroke-width="3"/></g>
+  ${toolkit("s1", 14, 14)}
+  ${gameWindow(300, 210, 164, 112)}
+  ${burst(380, 214, 30, "anim").replace('class="pop anim"', `class="pop anim" style="--dur:8s;animation-name:s1-splash"`)}
+  ${ggjLabel(382, 184)}
+  <g class="anim" style="--dur:8s;animation-name:s1-hero;transform:translate(214px,222px)">${hero()}</g>
+</g>`, "0 0 480 360");
+
+/* =============== S2 Spring pads =============== */
+const pads = [{ x: 65, y: 300 }, { x: 165, y: 262 }, { x: 265, y: 224 }, { x: 365, y: 186 }];
+const SPR = 22;
+const spring = (x, y, i) => `<g class="anim" style="--dur:7s;animation-name:s2-spring${i};transform-box:fill-box;transform-origin:50% 100%">
+  <path d="M${x - 10} ${y} L${x + 10} ${y - 4} L${x - 10} ${y - 9} L${x + 10} ${y - 13} L${x - 10} ${y - 18} L${x + 10} ${y - SPR + 2}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="${x - 15}" y="${y - SPR - 3}" width="30" height="6" rx="3" fill="${Y}" stroke="${INK}" stroke-width="2.5"/></g>`;
+(function () {
+  const top = p => [p.x, p.y - SPR - 3];
+  const f = [];
+  const land = [0, 20, 40, 60];
+  pads.forEach((p, i) => {
+    const [x, y] = top(p), t = land[i];
+    f.push([`${t}%${i === 0 ? "" : ""}`, `transform: translate(${x}px, ${y}px); opacity: 1;`], [`${t + 8}%`, `transform: translate(${x}px, ${y}px);`]);
+    if (i < 3) { const [nx, ny] = top(pads[i + 1]); f.push([`${t + 14}%`, `transform: translate(${(x + nx) / 2}px, ${Math.min(y, ny) - 46}px);`]); }
+  });
+  f.push(["76%", "transform: translate(410px, 70px); opacity: 1;"], ["78%, 92%", "transform: translate(410px, 70px); opacity: 0;"], ["94%", `transform: translate(${top(pads[0])[0]}px, ${top(pads[0])[1]}px); opacity: 0;`], ["100%", `transform: translate(${top(pads[0])[0]}px, ${top(pads[0])[1]}px); opacity: 1;`]);
+  kf("s2-hero", f);
+  pads.forEach((p, i) => {
+    const t = land[i] + 6;
+    kf(`s2-spring${i}`, [["0%", "transform: none;"], [`${Math.max(t - 2, 0)}%`, "transform: none;"], [`${t}%`, "transform: scaleY(.55);"], [`${t + 3}%`, "transform: scaleY(1.15);"], [`${t + 5}%, 100%`, "transform: none;"]]);
+    onAt(`s2-day${i}`, land[i] + 2, 92);
+  });
+  onAt("s2-win", 76, 92, "scale");
+})();
+const S2 = svg(`<g>${patterns("s2")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  <text x="20" y="354" font-size="12" fill="${P}">Jumpstart · Jan 25–28</text>
+  ${toolkit("s2", 14, 14)}
+  ${pads.map((p, i) => `<rect x="${p.x - 38}" y="${p.y}" width="76" height="16" rx="6" fill="${SOFT}" stroke="${INK}" stroke-width="3"/>
+    <rect class="anim" style="--dur:7s;animation-name:s2-day${i}" x="${p.x - 38}" y="${p.y}" width="76" height="16" rx="6" fill="${P}" stroke="${INK}" stroke-width="3"/>
+    <text x="${p.x}" y="${p.y + 32}" text-anchor="middle" font-size="11" fill="${P}">${DAYS[i]}</text>${spring(p.x, p.y, i)}`).join("")}
+  <path d="M365 160 C380 110 395 100 405 96" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" class="flow"/>
+  <g class="pop anim" style="--dur:7s;animation-name:s2-win;transform:scale(1)">${burst(412, 60, 46, "")}</g>
+  ${gameWindow(352, 22, 120, 92)}
+  ${ggjLabel(470, 270, "end")}
+  <g class="anim" style="--dur:7s;animation-name:s2-hero;transform:translate(65px,275px)">${hero()}</g>
+</g>`, "0 0 480 360");
+
+/* =============== S3 Coil spring charge =============== */
+const C3 = [1, .875, .75, .625, .5];
+(function () {
+  const steps = [[0, 8], [12, 22], [26, 36], [40, 50], [54, 60]];
+  const sf = [], cf = [];
+  steps.forEach(([a, b], i) => { sf.push([`${a}%, ${b}%`, `transform: scaleY(${C3[i]});`]); cf.push([`${a}%, ${b}%`, `transform: translate(0px, ${120 * (1 - C3[i])}px); opacity: 1;`]); });
+  sf.push(["63%", "transform: scaleY(1.12);"], ["67%, 100%", "transform: scaleY(1);"]);
+  cf.push(["70%", "transform: translate(120px, -120px); opacity: 1;"], ["78%", "transform: translate(236px, -86px); opacity: 1;"], ["80%, 94%", "transform: translate(236px, -86px); opacity: 0;"], ["96%", "transform: translate(0px, 0px); opacity: 0;"], ["100%", "transform: translate(0px, 0px); opacity: 1;"]);
+  kf("s3-spring", sf); kf("s3-crate", cf);
+  DAYS.forEach((d, i) => onAt(`s3-seg${i}`, steps[i + 1][0], 92));
+  onAt("s3-win", 78, 92, "scale");
+})();
+let coil = "M136 320";
+for (let i = 1; i <= 10; i++) coil += ` L${i % 2 ? 196 : 136} ${320 - i * 12}`;
+const S3 = svg(`<g>${patterns("s3")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  <rect x="122" y="320" width="88" height="14" rx="3" fill="${INK}"/>
+  <g class="anim" style="--dur:8s;animation-name:s3-spring;transform-box:fill-box;transform-origin:50% 100%"><path d="${coil}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="${coil}" fill="none" stroke="${Y}" stroke-width="2" stroke-linejoin="round"/></g>
+  <g class="anim" style="--dur:8s;animation-name:s3-crate">
+    <rect x="124" y="194" width="84" height="8" rx="3" fill="${INK}"/>
+    <text x="166" y="138" text-anchor="middle" font-size="9" fill="#4a4d6b" letter-spacing="1">TOOLKIT</text>
+    ${KINDS.map((k, i) => disc("s3", k, "rect", `x="${142 + (i % 2) * 24}" y="${146 + Math.floor(i / 2) * 24}" width="24" height="24" rx="4"`)).join("")}
+  </g>
+  ${jsLabel(258, 168)}
+  <rect x="250" y="200" width="18" height="120" rx="6" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  ${DAYS.map((d, i) => `<rect class="anim" style="--dur:8s;animation-name:s3-seg${i}" x="253" y="${293 - i * 30}" width="12" height="24" rx="3" fill="${P}"/>`).join("")}
+  <g font-size="10" fill="${P}">${DAYS.map((d, i) => `<text x="276" y="${309 - i * 30}">${d}</text>`).join("")}</g>
+  <path d="M190 126 C250 40 330 40 360 70" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" class="flow"/>
+  <g class="pop anim" style="--dur:8s;animation-name:s3-win">${burst(402, 94, 58, "")}</g>
+  ${gameWindow(330, 44, 140, 100)}
+  ${ggjLabel(400, 166)}
+</g>`, "0 0 480 360");
+
+/* =============== S4 Run-up and vault =============== */
+const seg = [20, 90, 160, 230, 300];
+(function () {
+  const xAt = t => 40 + (300 - 40) * t / 50;
+  kf("s4-hero", [
+    ["0%", "transform: translate(40px, 300px); opacity: 1;"],
+    ["50%", "transform: translate(300px, 300px);"],
+    ["53%", "transform: translate(330px, 286px);"],
+    ["62%", "transform: translate(364px, 150px);"],
+    ["70%", "transform: translate(400px, 110px); opacity: 1;"],
+    ["72%, 92%", "transform: translate(404px, 104px); opacity: 0;"],
+    ["94%", "transform: translate(40px, 300px); opacity: 0;"],
+    ["100%", "transform: translate(40px, 300px); opacity: 1;"]
+  ]);
+  rule(".s4-run { animation-timing-function: linear !important; }");
+  DAYS.forEach((d, i) => { const t = Math.round(((seg[i] + 4 - 40) / 260) * 50); onAt(`s4-seg${i}`, Math.max(t, 1), 92); });
+  kf("s4-board", [["0%, 49%", "transform: none;"], ["51%", "transform: scaleY(.6);"], ["54%", "transform: scaleY(1.15);"], ["57%, 100%", "transform: none;"]]);
+  onAt("s4-win", 70, 92, "scale");
+})();
+const S4 = svg(`<g>${patterns("s4")}
+  <rect x="-10" y="310" width="500" height="60" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  ${toolkit("s4", 14, 14)}
+  <text x="20" y="276" font-size="12" fill="${P}">Jumpstart · Jan 25–28</text>
+  ${seg.slice(0, 4).map((x, i) => `<rect x="${x}" y="300" width="70" height="10" fill="${SOFT}" stroke="${INK}" stroke-width="2"/>
+    <rect class="anim" style="--dur:7s;animation-name:s4-seg${i}" x="${x}" y="300" width="70" height="10" fill="${P}" stroke="${INK}" stroke-width="2"/>
+    <text x="${x + 35}" y="330" text-anchor="middle" font-size="11" fill="${P}">${DAYS[i]}</text>`).join("")}
+  <g class="anim" style="--dur:7s;animation-name:s4-board;transform-box:fill-box;transform-origin:50% 100%">
+    <polygon points="300,310 362,310 362,288" fill="${Y}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M340 306 l6 -4 l6 4 l6 -4" fill="none" stroke="${INK}" stroke-width="2"/>
+  </g>
+  <path d="M362 280 C376 220 384 170 396 140" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round" class="flow"/>
+  <g class="pop anim" style="--dur:7s;animation-name:s4-win">${burst(400, 86, 56, "")}</g>
+  ${gameWindow(334, 40, 136, 100)}
+  ${ggjLabel(324, 86, "end")}
+  <g class="anim s4-run" style="--dur:7s;animation-name:s4-hero;transform:translate(40px,300px)"><g class="bob">${hero()}</g></g>
+</g>`, "0 0 480 360");
+
+document.head.insertAdjacentHTML("beforeend", `<style>${css.join("\n")}</style>`);
+
+const card = (n, s, title, text, days, content) => `
+  <article class="opt"><div class="stage">${s}</div>
+    <div class="info"><h3><span class="tag">${n}</span>${title}</h3><p>${text}</p>
+      <dl><dt>Days</dt><dd>${days}</dd><dt>Content</dt><dd>${content}</dd></dl></div></article>`;
+document.getElementById("launch").innerHTML = [
+  card("L1", L1, "Rocket + countdown lights", "The rocket is built from the four disciplines and stands complete from the start. A separate Jumpstart control panel lights MON → THU, then the engine fires and the trail curves into the game window: Liftoff · Global Game Jam.", "Four lights on a control panel, wired to the pad.", "The rocket's sections, all present the whole time."),
+  card("L2", L2, "Countdown gantry + payload", "Purple panels count down T-4 · MON to T-1 · THU beside the tower. The rocket on top carries all four disciplines as side-by-side stripes, then lifts off into the T-0 · Global Game Jam burst.", "T-4 to T-1 panels, days only.", "Payload stripes on the rocket, plus a small payload legend."),
+  card("L3", L3, "Orbit + rim countdown", "Four day lights on the planet's rim come on in order, then the rocket launches along the green path to the Global Game Jam flag. The discipline modules keep drifting on their rings the whole time, on their own schedule.", "Rim lights on the Jumpstart planet.", "Modules drifting on rings, not lit in any order.")
+].join("");
+document.getElementById("spring").innerHTML = [
+  card("S1", S1, "Diving board", "A character bounces on a yellow diving board, a little higher each day, reaching the MON → THU marks. On the last bounce it dives into the game window, which acts as the pool, with a splash.", "Bounce-height marks on a ruler.", "Toolkit card in the corner."),
+  card("S2", S2, "Spring pads", "Classic platformer springs: one pad per day, each a step higher. The character bounces up MON → THU and the last spring launches it into the game window. A game-style toolkit HUD sits in the corner.", "Four spring platforms.", "Toolkit HUD in the corner."),
+  card("S3", S3, "Charging the spring", "A big coil spring holds a crate made of the four disciplines. Each day compresses it one notch and fills the MON → THU gauge. Then it releases and the crate flies into the game window.", "Charge gauge beside the spring.", "A 2×2 crate, no order."),
+  card("S4", S4, "Run-up and vault", "The week is the runway: MON, TUE, WED, THU segments light as the character runs across them. It hits the springboard at the end and vaults into the game window.", "Runway segments.", "Toolkit HUD in the corner.")
+].join("");
+</script>
+</body>
+</html>

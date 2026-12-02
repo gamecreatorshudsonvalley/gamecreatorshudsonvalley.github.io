@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hero art options, round 5: launch concepts (scratch) | GGJ 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  SCRATCH PAGE, round 5: three "launch" concepts. Each is one image covering both events.
+  Not linked from the site. Labels are SVG text here; the final version would use HTML text.
+-->
+<style>
+  :root { --ink: #171938; --muted: #4a4d6b; --line: #e8e2d2; --bg: #faf8f2; --purple: #5b35d5; --purple-soft: #ece7ff; --teal-ink: #1f7a4d; --teal-soft: #e3f4ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 80px; color: var(--ink); background: var(--bg); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 { font-size: 2.4rem; }
+  .lede { color: var(--muted); margin: 6px 0 0; max-width: 780px; }
+  .lede a { color: var(--purple); }
+  .opt { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(23,25,56,.06), 0 8px 24px rgba(23,25,56,.08); }
+  .stage { aspect-ratio: 4 / 3; overflow: hidden; background: radial-gradient(900px 500px at 100% 0%, var(--purple-soft), transparent 60%), radial-gradient(600px 400px at 0% 100%, #fff4cc, transparent 60%), #faf8f2; }
+  .stage svg { display: block; width: 100%; height: 100%; }
+  .info { padding: 24px; border-left: 1px solid var(--line); }
+  .info h3 { font-size: 1.3rem; }
+  .info p { margin: 8px 0 0; color: var(--muted); }
+  .info .note { margin-top: 12px; padding: 10px 12px; font-size: .92rem; color: var(--ink); background: #fff4cc; border-radius: 10px; }
+  .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font: 800 .75rem Inter, sans-serif; letter-spacing: .05em; color: #fff; background: var(--ink); border-radius: 6px; vertical-align: 3px; }
+  svg text { font-family: Inter, sans-serif; font-weight: 800; }
+  @media (max-width: 820px) { .opt { grid-template-columns: 1fr; } .info { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .pop { transform-box: fill-box; transform-origin: center; }
+  .flow { animation: flow .8s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+  .flicker { transform-box: fill-box; transform-origin: 50% 0; animation: flicker .14s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scaleY(.85); } to { transform: scaleY(1.1); } }
+
+  /* ---------- 1 Rocket built from the classes ---------- */
+  .r1 .sec { animation: r1-drop 8s cubic-bezier(.3,1.35,.6,1) infinite; animation-delay: var(--d); }
+  @keyframes r1-drop { 0% { transform: translateY(-220px); opacity: 0; } 8%, 90% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+  .r1 .lit { animation: r1-lit 8s ease-out infinite; animation-delay: var(--d); }
+  @keyframes r1-lit { 0%, 5% { opacity: 0; } 8%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .r1 .flame { transform-box: fill-box; transform-origin: 50% 0; animation: r1-flame 8s ease-out infinite; }
+  @keyframes r1-flame { 0%, 36% { opacity: 0; transform: scaleY(.2); } 42%, 92% { opacity: 1; transform: scaleY(1); } 97%, 100% { opacity: 0; } }
+  .r1 .shake { animation: r1-shake 8s linear infinite; }
+  @keyframes r1-shake { 0%, 40% { transform: none; } 42% { transform: translateX(-1.5px); } 44% { transform: translateX(1.5px); } 46% { transform: translateX(-1.5px); } 48% { transform: translateX(1.5px); } 50%, 100% { transform: none; } }
+  .r1 .trail { animation: r1-trail 8s ease-out infinite; }
+  @keyframes r1-trail { 0%, 46% { opacity: 0; } 54%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  .r1 .glow { animation: r1-glow 8s ease-out infinite; }
+  @keyframes r1-glow { 0%, 54% { opacity: 0; } 60% { opacity: .6; } 68%, 92% { opacity: .3; } 97%, 100% { opacity: 0; } }
+  .r1 .liftoff { animation: r1-label 8s ease-out infinite; }
+  @keyframes r1-label { 0%, 56% { transform: scale(.6); opacity: 0; } 62% { transform: scale(1.08); opacity: 1; } 66%, 92% { transform: scale(1); opacity: 1; } 97%, 100% { opacity: 0; } }
+
+  /* ---------- 2 Countdown gantry ---------- */
+  .r2 .panel { animation: r2-in 8s cubic-bezier(.3,1.35,.6,1) infinite; animation-delay: var(--d); }
+  @keyframes r2-in { 0% { transform: translateX(-60px); opacity: 0; } 7%, 90% { transform: none; opacity: 1; } 96%, 100% { transform: none; opacity: 0; } }
+  .r2 .lift { transform: translateY(-40px); animation: r2-lift 8s cubic-bezier(.5,0,.4,1) infinite; }
+  @keyframes r2-lift { 0%, 46% { transform: none; opacity: 1; } 60%, 92% { transform: translateY(-40px); opacity: 1; } 96% { transform: translateY(-40px); opacity: 0; } 97% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .r2 .flame { transform-box: fill-box; transform-origin: 50% 0; animation: r2-flame 8s ease-out infinite; }
+  @keyframes r2-flame { 0%, 40% { opacity: 0; transform: scaleY(.2); } 46%, 92% { opacity: 1; transform: scaleY(1); } 96%, 100% { opacity: 0; } }
+  .r2 .t0 { animation: r2-t0 8s ease-out infinite; }
+  @keyframes r2-t0 { 0%, 56% { transform: scale(0); opacity: 0; } 62% { transform: scale(1.15); opacity: 1; } 66%, 92% { transform: scale(1); opacity: 1; } 97%, 100% { transform: scale(0); opacity: 0; } }
+
+  /* ---------- 3 Orbit launch ---------- */
+  .r3 .sway { transform-box: view-box; transform-origin: 100px 320px; animation: r3-sway var(--t) ease-in-out infinite alternate; }
+  .r3 .upright { transform-box: fill-box; transform-origin: center; animation: r3-sway-back var(--t) ease-in-out infinite alternate; }
+  @keyframes r3-sway { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+  @keyframes r3-sway-back { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+  .r3 .fly { transform: translate(160px, 216px) rotate(30deg); animation: r3-fly 7s ease-in-out infinite; }
+  @keyframes r3-fly {
+    0%, 10% { transform: translate(160px, 216px) rotate(30deg); opacity: 1; }
+    22% { transform: translate(212px, 150px) rotate(40deg); }
+    34% { transform: translate(272px, 106px) rotate(58deg); }
+    46% { transform: translate(342px, 78px) rotate(72deg); }
+    56% { transform: translate(412px, 66px) rotate(84deg); opacity: 1; }
+    60%, 92% { transform: translate(420px, 64px) rotate(86deg); opacity: 0; }
+    94% { transform: translate(160px, 216px) rotate(30deg); opacity: 0; }
+    100% { transform: translate(160px, 216px) rotate(30deg); opacity: 1; }
+  }
+  .r3 .arrive { animation: r3-arrive 7s ease-out infinite; }
+  @keyframes r3-arrive { 0%, 54% { transform: scale(.7); opacity: .35; } 60% { transform: scale(1.15); opacity: 1; } 64%, 90% { transform: scale(1); opacity: 1; } 98%, 100% { transform: scale(.7); opacity: .35; } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+<script src="figure-kit.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Launch concepts, round 5</h1>
+  <p class="lede">Your three "launch" ideas, each as one image covering both events: the week builds something, and the jam is the launch. Purple marks Jumpstart, green marks Global Game Jam, and each discipline gets its own color and pattern: Code (blue, brackets), Art (orange, dots), Design (yellow, grid) and Music (pink, waves). <a href="hero-art-options-4.html">Round 4</a> · <a href="hero-art-options-3.html">Round 3</a></p>
+  <div id="opts"></div>
+</div>
+
+<script>
+const GINK = "#1f7a4d", PSOFT = "#ece7ff";
+const DISC = {
+  code:   { c: R, label: "Code" },
+  art:    { c: C, label: "Art" },
+  design: { c: Y, label: "Design" },
+  music:  { c: K, label: "Music" }
+};
+// Discipline patterns, drawn over the base color. `pre` keeps ids unique per scene.
+const patterns = pre => `<defs>
+  <pattern id="${pre}-code" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M7 4 L3 8 L7 12 M13 4 L17 8 L13 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></pattern>
+  <pattern id="${pre}-art" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#fff" opacity=".75"/><circle cx="11" cy="10" r="1.6" fill="#fff" opacity=".75"/></pattern>
+  <pattern id="${pre}-design" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5 H12 M.5 0 V12" stroke="${INK}" stroke-width="1.2" opacity=".35" fill="none"/></pattern>
+  <pattern id="${pre}-music" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q3 0 6 6 T12 6 T18 6 T24 6" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></pattern>
+</defs>`;
+// A filled discipline shape: base color + pattern overlay, same geometry.
+const disc = (pre, kind, tag, attrs) =>
+  `<${tag} ${attrs} fill="${DISC[kind].c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><${tag} ${attrs} fill="url(#${pre}-${kind})"/>`;
+const rocketSmall = (accent = G) => `
+  <path d="M-12 0 V-34 C-12 -46 0 -58 0 -58 C0 -58 12 -46 12 -34 V0 Z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <circle cy="-32" r="5.5" fill="${accent}" stroke="${INK}" stroke-width="2.5"/>
+  <path d="M-12 -12 L-22 2 H-12 Z M12 -12 L22 2 H12 Z" fill="${accent}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const flame = (cls = "flame") => `<g class="${cls}"><g class="flicker"><path d="M-9 0 Q0 30 9 0 Z" fill="${Y}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4 0 Q0 16 4 0 Z" fill="${C}"/></g></g>`;
+const gameWindow = (x, y, w, h) => `
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="${INK}" stroke-width="3"/>
+  <path d="M${x} ${y + 14} a14 14 0 0 1 14 -14 H${x + w - 14} a14 14 0 0 1 14 14 V${y + 26} H${x} Z" fill="${INK}"/>
+  <circle cx="${x + 16}" cy="${y + 13}" r="4" fill="${C}"/><circle cx="${x + 29}" cy="${y + 13}" r="4" fill="${Y}"/><circle cx="${x + 42}" cy="${y + 13}" r="4" fill="${G}"/>
+  <rect x="${x + 14}" y="${y + h - 26}" width="${w * .45}" height="10" rx="3" fill="${GINK}"/>
+  <rect x="${x + w * .58}" y="${y + h - 46}" width="${w * .3}" height="10" rx="3" fill="${GINK}"/>
+  <rect x="${x + 34}" y="${y + h - 52}" width="14" height="26" rx="4" fill="${C}" stroke="${INK}" stroke-width="2"/><circle cx="${x + 41}" cy="${y + h - 58}" r="7" fill="${C}" stroke="${INK}" stroke-width="2"/>
+  <circle cx="${x + w * .66}" cy="${y + h - 62}" r="6" fill="${Y}" stroke="${INK}" stroke-width="2"/><circle cx="${x + w * .8}" cy="${y + h - 70}" r="6" fill="${Y}" stroke="${INK}" stroke-width="2"/>`;
+
+/* ---------------- 1 Rocket built from the classes ---------------- */
+const plats = [300, 258, 216, 174];
+const s1 = svg(`<g class="r1">${patterns("r1")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  <!-- Jumpstart scaffolding with day platforms -->
+  <g fill="none" stroke="${P}" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round">
+    <path d="M90 334 V150 M140 334 V150 M90 150 H140"/>
+  </g>
+  ${plats.map(y => `<rect x="78" y="${y}" width="74" height="12" rx="4" fill="#fff" stroke="${P}" stroke-width="2.5" stroke-dasharray="5 4"/>`).join("")}
+  ${plats.map((y, i) => `<rect class="lit" style="--d:${i * .6}s" x="78" y="${y}" width="74" height="12" rx="4" fill="${P}" stroke="${INK}" stroke-width="2.5"/>`).join("")}
+  <g font-size="11" fill="${P}" text-anchor="end">${["MON", "TUE", "WED", "THU"].map((d, i) => `<text x="70" y="${plats[i] + 10}">${d}</text>`).join("")}</g>
+  <text x="115" y="128" text-anchor="middle" font-size="15" fill="${P}">Jumpstart</text>
+  <text x="115" y="143" text-anchor="middle" font-size="10" fill="${P}" font-weight="600">Jan 25–28</text>
+  <!-- pad -->
+  <rect x="154" y="320" width="92" height="14" rx="3" fill="${INK}"/>
+  <!-- rocket: each section is a discipline -->
+  <g transform="translate(200 320)">${flame()}</g>
+  <g class="shake">
+    <g class="sec" style="--d:0s">
+      <path d="M172 276 L142 318 H166 Z M228 276 L258 318 H234 Z" fill="${R}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      ${disc("r1", "code", "path", `d="M172 270 H228 L236 318 H164 Z"`)}
+    </g>
+    <g class="sec" style="--d:.6s">${disc("r1", "art", "rect", `x="168" y="222" width="64" height="48"`)}</g>
+    <g class="sec" style="--d:1.2s">${disc("r1", "design", "rect", `x="168" y="174" width="64" height="48"`)}<circle cx="200" cy="198" r="10" fill="#fff" stroke="${INK}" stroke-width="3"/></g>
+    <g class="sec" style="--d:1.8s">${disc("r1", "music", "path", `d="M168 174 C168 138 186 118 200 104 C214 118 232 138 232 174 Z"`)}</g>
+  </g>
+  <g font-size="10" fill="${INK}" font-weight="700">
+    <text x="252" y="300">Code</text><text x="240" y="250">Art</text><text x="240" y="202">Design</text><text x="236" y="146">Music</text>
+  </g>
+  <!-- exhaust trail into the game window -->
+  <path class="trail flow" d="M200 96 C196 36 254 22 302 62" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <rect class="glow" x="292" y="42" width="180" height="128" rx="20" fill="${G}"/>
+  ${gameWindow(300, 50, 164, 112)}
+  <g class="pop liftoff">
+    <text x="382" y="190" text-anchor="middle" font-size="14" fill="${GINK}">Liftoff · Global Game Jam</text>
+    <text x="382" y="206" text-anchor="middle" font-size="11" fill="${GINK}" font-weight="600">Jan 29–31</text>
+  </g>
+</g>`, "0 0 480 360");
+
+/* ---------------- 2 Countdown gantry ---------------- */
+const steps = [
+  { t: "T-4", k: "code",   y: 296, r: -3 },
+  { t: "T-3", k: "art",    y: 238, r: 3 },
+  { t: "T-2", k: "design", y: 180, r: -3 },
+  { t: "T-1", k: "music",  y: 122, r: 3 }
+];
+let braces = "";
+for (let y = 334; y > 120; y -= 36) braces += `M250 ${y} L290 ${y - 36} M290 ${y} L250 ${y - 36} `;
+const s2 = svg(`<g class="r2">${patterns("r2")}
+  <rect x="-10" y="334" width="500" height="40" fill="${PSOFT}" stroke="${INK}" stroke-width="3"/>
+  <text x="150" y="354" text-anchor="middle" font-size="12" fill="${P}">Jumpstart · Jan 25–28</text>
+  <!-- launch tower -->
+  <g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path d="M250 334 V112 M290 334 V112"/><path d="${braces}" stroke-width="2"/></g>
+  <rect x="236" y="104" width="68" height="10" rx="3" fill="${INK}"/>
+  <!-- countdown panels -->
+  ${steps.map((s, i) => `<g class="panel" style="--d:${i * .6}s"><g transform="rotate(${s.r} 150 ${s.y})">
+      <path d="M230 ${s.y} H250" stroke="${INK}" stroke-width="3" stroke-dasharray="3 4"/>
+      ${disc("r2", s.k, "rect", `x="68" y="${s.y - 24}" width="164" height="48" rx="10"`)}
+      <rect x="78" y="${s.y - 12}" width="96" height="24" rx="12" fill="#fff" stroke="${INK}" stroke-width="2"/>
+      <text x="126" y="${s.y + 4.5}" text-anchor="middle" font-size="12" fill="${INK}">${s.t} · ${DISC[s.k].label}</text>
+    </g></g>`).join("")}
+  <!-- T-0 burst and label -->
+  <g class="pop t0">
+    <polygon points="270,0 280,26 306,12 294,38 322,44 294,54 306,80 280,66 270,92 260,66 234,80 246,54 218,44 246,38 234,12 260,26" fill="${CREAM}" stroke="${Y}" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g class="pop t0">
+    <text x="330" y="36" font-size="24" fill="${GINK}">T-0</text>
+    <text x="330" y="56" font-size="14" fill="${GINK}">Global Game Jam</text>
+    <text x="330" y="72" font-size="11" fill="${GINK}" font-weight="600">Jan 29–31</text>
+  </g>
+  <!-- rocket on top of the tower -->
+  <g transform="translate(270 104)"><g class="lift">${flame()}${rocketSmall(G)}</g></g>
+</g>`, "0 0 480 360");
+
+/* ---------------- 3 Orbit launch ---------------- */
+const mods = [
+  { k: "code",   r: 160, a: -72, t: "6s",  shape: "hex" },
+  { k: "art",    r: 200, a: -42, t: "7.5s", shape: "circle" },
+  { k: "design", r: 240, a: -62, t: "9s",  shape: "square" },
+  { k: "music",  r: 280, a: -26, t: "8s",  shape: "pill" }
+];
+const modShape = (m, x, y) => {
+  const at = {
+    hex: `path d="M${x - 16} ${y} L${x - 8} ${y - 14} H${x + 8} L${x + 16} ${y} L${x + 8} ${y + 14} H${x - 8} Z"`,
+    circle: `circle cx="${x}" cy="${y}" r="16"`,
+    square: `rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="7"`,
+    pill: `rect x="${x - 22}" y="${y - 12}" width="44" height="24" rx="12"`
+  }[m.shape].split(" ");
+  const tag = at.shift();
+  return disc("r3", m.k, tag, at.join(" "));
+};
+const s3 = svg(`<g class="r3">${patterns("r3")}
+  ${mods.map(m => `<circle cx="100" cy="320" r="${m.r}" fill="none" stroke="${P}" stroke-width="2" stroke-dasharray="4 8" opacity=".45"/>`).join("")}
+  ${mods.map(m => {
+    const x = 100 + m.r * Math.cos(m.a * Math.PI / 180), y = 320 + m.r * Math.sin(m.a * Math.PI / 180);
+    return `<g class="sway" style="--t:${m.t}"><g class="upright" style="--t:${m.t}">${modShape(m, x, y)}<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="10" fill="${INK}">${DISC[m.k].label}</text></g></g>`;
+  }).join("")}
+  <!-- trajectory -->
+  <path class="flow" d="M160 216 C210 120 320 70 420 62" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+  <!-- planet = Jumpstart -->
+  <circle cx="100" cy="320" r="120" fill="${P}" stroke="${INK}" stroke-width="3"/>
+  <circle cx="46" cy="262" r="14" fill="#4b2bd1"/><circle cx="150" cy="300" r="9" fill="#4b2bd1"/><circle cx="74" cy="340" r="11" fill="#4b2bd1"/>
+  <text x="84" y="296" text-anchor="middle" font-size="16" fill="#fff">Jumpstart</text>
+  <text x="84" y="313" text-anchor="middle" font-size="11" fill="${PSOFT}" font-weight="600">Jan 25–28</text>
+  <g transform="rotate(30 160 216)"><rect x="144" y="214" width="32" height="7" rx="2" fill="${INK}"/></g>
+  <!-- destination = Global Game Jam -->
+  <g class="pop arrive">
+    <polygon points="432,30 438,46 454,40 446,54 462,60 446,66 454,80 438,74 432,90 426,74 410,80 418,66 402,60 418,54 410,40 426,46" fill="${CREAM}" stroke="${Y}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M432 74 V40" stroke="${INK}" stroke-width="3"/><path d="M432 42 L454 49 L432 57 Z" fill="${G}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="470" y="112" text-anchor="end" font-size="14" fill="${GINK}">Global Game Jam</text>
+  <text x="470" y="128" text-anchor="end" font-size="11" fill="${GINK}" font-weight="600">Jan 29–31</text>
+  <!-- rocket: base at 0,0, flies the trajectory -->
+  <g class="fly">${rocketSmall(G)}</g>
+</g>`, "0 0 480 360");
+
+const opts = [
+  { n: "1", s: s1, title: "Rocket built from the classes", text: "A rocket on its pad, built from four discipline sections: Code engine, Art and Design middle stages, Music nose cone. Purple dashed scaffolding beside it holds the MON–THU platforms. The sections stack up while the platforms light, then the engine fires and a green exhaust trail curves into the game window, labeled Liftoff · Global Game Jam.", note: "The platforms and sections light up together, which hints at an order. Nothing labels a day with a discipline, so it stays safe while the order is unknown." },
+  { n: "2", s: s2, title: "Countdown gantry", text: "Four tilted panels beside a launch tower count down T-4 Code, T-3 Art, T-2 Design, T-1 Music, each filled with its pattern. Then the rocket on top lifts off into a burst labeled T-0 · Global Game Jam. The most literal \"week before\" timeline.", note: "As written, this ties each day to a discipline. Hold it until the workshop order is set, or swap the labels to \"T-4 · Workshop 1\" and so on." },
+  { n: "3", s: s3, title: "Orbit launch", text: "Jumpstart is a purple planet with a launch pad. Four discipline modules sway on dashed orbit rings, and a small rocket follows the green trajectory past them to a flag and burst labeled Global Game Jam. The most playful and abstract of the three.", note: "It says the least about dates and order. The labels carry the dates." }
+];
+document.getElementById("opts").innerHTML = opts.map(o => `
+  <article class="opt">
+    <div class="stage">${o.s}</div>
+    <div class="info"><h3><span class="tag">${o.n}</span>${o.title}</h3><p>${o.text}</p><p class="note">${o.note}</p></div>
+  </article>`).join("");
+</script>
+</body>
+</html>

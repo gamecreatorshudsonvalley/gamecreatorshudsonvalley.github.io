@@ -25,6 +25,13 @@
   --md-yellow-soft: #fff4cc;
   --md-river: #156b91;       /* river blue */
   --md-river-soft: #e0f0f7;
+  /* Event color coding: purple = Jumpstart workshops, green = Global Game Jam.
+     Use these (not the raw palette) for anything that belongs to one event. */
+  --jumpstart: var(--md-purple);
+  --jumpstart-soft: var(--md-purple-soft);
+  --ggj: var(--md-teal);
+  --ggj-ink: var(--md-teal-ink);   /* text-safe and white-text-safe green */
+  --ggj-soft: var(--md-teal-soft);
   --md-radius: 20px;
   --md-radius-sm: 12px;
   --md-shadow: 0 1px 2px rgba(23, 25, 56, 0.06), 0 8px 24px rgba(23, 25, 56, 0.08);
@@ -160,11 +167,20 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--md-purple);
+  color: var(--md-muted);
 }
 
+.md-label--js {
+  color: var(--jumpstart);
+}
+
+.md-label--ggj {
+  color: var(--ggj-ink);
+}
+
+/* Green label on the dark jam band */
 .md-label--light {
-  color: var(--md-yellow);
+  color: var(--ggj);
 }
 
 .md-body-lg {
@@ -244,6 +260,38 @@
 
 .md-btn--ghost-light:hover {
   background: rgba(255, 255, 255, 0.12);
+}
+
+.md-btn--jumpstart {
+  color: #fff !important;
+  background: var(--jumpstart);
+  box-shadow: 0 8px 20px rgba(91, 53, 213, 0.28);
+}
+
+.md-btn--jumpstart:hover {
+  background: #4b27c4;
+  box-shadow: 0 12px 26px rgba(91, 53, 213, 0.34);
+}
+
+.md-btn--ggj {
+  color: #fff !important;
+  background: var(--ggj-ink);
+  box-shadow: 0 8px 20px rgba(31, 122, 77, 0.26);
+}
+
+.md-btn--ggj:hover {
+  background: #186340;
+  box-shadow: 0 12px 26px rgba(31, 122, 77, 0.32);
+}
+
+/* On the dark jam section, use the brighter green with navy text. */
+.md-jam .md-btn--ggj {
+  color: var(--md-ink) !important;
+  background: var(--ggj);
+}
+
+.md-jam .md-btn--ggj:hover {
+  background: #45c47f;
 }
 
 .md-btn--sm {
@@ -480,28 +528,206 @@
   margin-bottom: 12px;
 }
 
-.md-hero__intro {
-  max-width: 560px;
-  color: var(--md-muted);
-  margin-bottom: 32px;
-}
-
 .md-hero__ctas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.md-hero__closer {
-  margin-top: 20px;
-  font-weight: 600;
-  color: var(--md-teal-ink);
+.md-hero__copy .md-hero__ctas {
+  margin-top: 32px;
 }
 
-.md-art {
+.md-hero__discord {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.md-hero__closer {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--md-muted);
+}
+
+/* ---- Hero art: Jumpstart "charges the spring", the jam team builds the game ----
+   Left: each Jumpstart day squeezes the spring one notch and fills one gauge segment.
+   Then the spring lets go and the crate of disciplines flies into the team's shared game screen.
+   The crate always shows all four disciplines together, so no day is tied to a subject.
+   Right: the Global Game Jam team table; each person's skill bubble lights up in turn and adds a part.
+   With reduced motion, everything rests in its finished state. */
+
+.md-launch {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 5 / 3;
+  container-type: inline-size;
+}
+
+.md-launch__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+}
+
+.md-launch__spring {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: md-launch-spring 8s ease-in-out infinite;
+}
+
+.md-launch__crate {
+  animation: md-launch-crate 8s ease-in-out infinite;
+}
+
+.md-launch__seg--0 { animation: md-launch-day0 8s ease-out infinite; }
+.md-launch__seg--1 { animation: md-launch-day1 8s ease-out infinite; }
+.md-launch__seg--2 { animation: md-launch-day2 8s ease-out infinite; }
+.md-launch__seg--3 { animation: md-launch-day3 8s ease-out infinite; }
+
+.md-launch__path {
+  animation: md-launch-flow 0.8s linear infinite;
+}
+
+.md-launch__burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: md-launch-burst 8s ease-out infinite;
+}
+
+/* Labels: real text positioned over the 600x360 scene (percentages of the viewBox). */
+.md-launch__label {
+  position: absolute;
+  top: 42%;
+  margin: 0;
+  font-size: clamp(0.75rem, 3cqw, 1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.md-launch__label span {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 600;
+}
+
+.md-launch__label--js {
+  top: 49.2%;
+  left: 26.5%;
+  color: var(--jumpstart);
+}
+
+.md-launch__label--ggj {
+  top: 10%;
+  left: 68.3%;
+  color: var(--ggj-ink);
+}
+
+/* MON at the bottom of the gauge, THU at the top; read in order MON to THU. */
+.md-launch__days {
+  position: absolute;
+  left: 28.7%;
+  top: 62.8%;
+  height: 33.3%;
+  display: flex;
+  flex-direction: column-reverse;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-launch__days li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: clamp(0.625rem, 2.2cqw, 0.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--jumpstart);
+}
+
+.md-launch__days li:nth-child(1) { animation: md-launch-label0 8s ease-out infinite; }
+.md-launch__days li:nth-child(2) { animation: md-launch-label1 8s ease-out infinite; }
+.md-launch__days li:nth-child(3) { animation: md-launch-label2 8s ease-out infinite; }
+.md-launch__days li:nth-child(4) { animation: md-launch-label3 8s ease-out infinite; }
+
+@keyframes md-launch-spring {
+  0%, 8% { transform: scaleY(1); }
+  12%, 22% { transform: scaleY(0.875); }
+  26%, 36% { transform: scaleY(0.75); }
+  40%, 50% { transform: scaleY(0.625); }
+  54%, 60% { transform: scaleY(0.5); }
+  63% { transform: scaleY(1.12); }
+  67%, 100% { transform: scaleY(1); }
+}
+
+@keyframes md-launch-crate {
+  0%, 8% { transform: translate(0, 0); opacity: 1; }
+  12%, 22% { transform: translate(0, 15px); }
+  26%, 36% { transform: translate(0, 30px); }
+  40%, 50% { transform: translate(0, 45px); }
+  54%, 60% { transform: translate(0, 60px); }
+  70% { transform: translate(170px, -136px); opacity: 1; }
+  78% { transform: translate(344px, -57px); opacity: 1; }
+  80%, 94% { transform: translate(344px, -57px); opacity: 0; }
+  96% { transform: translate(0, 0); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+/* One gauge segment and one day label per Jumpstart day, at 12%, 26%, 40% and 54%. */
+@keyframes md-launch-day0 { 0%, 10% { opacity: 0; } 12%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes md-launch-day1 { 0%, 24% { opacity: 0; } 26%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes md-launch-day2 { 0%, 38% { opacity: 0; } 40%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes md-launch-day3 { 0%, 52% { opacity: 0; } 54%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes md-launch-label0 { 0%, 10% { opacity: 0.4; } 12%, 92% { opacity: 1; } 97%, 100% { opacity: 0.4; } }
+@keyframes md-launch-label1 { 0%, 24% { opacity: 0.4; } 26%, 92% { opacity: 1; } 97%, 100% { opacity: 0.4; } }
+@keyframes md-launch-label2 { 0%, 38% { opacity: 0.4; } 40%, 92% { opacity: 1; } 97%, 100% { opacity: 0.4; } }
+@keyframes md-launch-label3 { 0%, 52% { opacity: 0.4; } 54%, 92% { opacity: 1; } 97%, 100% { opacity: 0.4; } }
+
+@keyframes md-launch-burst {
+  0%, 76% { transform: scale(0); }
+  78% { transform: scale(1.25); }
+  81%, 92% { transform: scale(1); }
+  97%, 100% { transform: scale(0); }
+}
+
+@keyframes md-launch-flow {
+  to { stroke-dashoffset: -11; }
+}
+
+/* Jam team (right side). Runs on its own 6s loop: the jam is always busy. */
+.md-team__on {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: md-team-on 6s ease-out infinite;
+  animation-delay: var(--d);
+}
+
+.md-team__link {
+  stroke-dasharray: 2 7;
+  animation: md-team-flow 0.8s linear infinite, md-team-fade 6s ease-out infinite;
+  animation-delay: 0s, var(--d);
+}
+
+@keyframes md-team-on {
+  0%, 6% { transform: scale(0); opacity: 0; }
+  12% { transform: scale(1.2); opacity: 1; }
+  16%, 78% { transform: scale(1); opacity: 1; }
+  88%, 100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes md-team-flow {
+  to { stroke-dashoffset: -9; }
+}
+
+@keyframes md-team-fade {
+  0%, 8% { opacity: 0; }
+  14%, 78% { opacity: 1; }
+  88%, 100% { opacity: 0; }
 }
 
 .md-float {
@@ -557,6 +783,15 @@
 .md-fact__icon--coral { color: var(--md-coral-ink); background: var(--md-coral-soft); }
 .md-fact__icon--teal { color: var(--md-teal-ink); background: var(--md-teal-soft); }
 .md-fact__icon--yellow { color: #8a5a00; background: var(--md-yellow-soft); }
+.md-fact__icon--jumpstart { color: var(--jumpstart); background: var(--jumpstart-soft); }
+.md-fact__icon--ggj { color: var(--ggj-ink); background: var(--ggj-soft); }
+
+.md-fact--jumpstart { border-top: 4px solid var(--jumpstart); }
+.md-fact--ggj { border-top: 4px solid var(--ggj); }
+.md-fact--jumpstart .md-fact__more { color: var(--jumpstart); }
+.md-fact--ggj .md-fact__more { color: var(--ggj-ink); }
+.md-fact--ggj.md-fact--link:hover { border-color: #a9dcc0; border-top-color: var(--ggj); }
+.md-fact--jumpstart.md-fact--link:hover { border-top-color: var(--jumpstart); }
 
 .md-fact__text {
   display: flex;
@@ -641,33 +876,17 @@
   margin-bottom: 0;
 }
 
-/* About */
-.md-about {
+/* Two events, two registrations */
+.md-events {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
+  gap: 24px;
 }
 
-.md-about__intro .md-body-lg {
-  margin-bottom: 28px;
-}
-
-.md-quote {
-  padding: 4px 0 4px 20px;
-  font-family: var(--md-display);
-  font-weight: 600;
-  font-size: 1.45rem;
-  line-height: 1.3;
-  border-left: 4px solid var(--md-coral);
-}
-
-.md-about__cards {
-  display: grid;
+.md-event {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
-}
-
-.md-compare {
   padding: 28px;
   background: #fff;
   border: 1px solid var(--md-line);
@@ -675,151 +894,58 @@
   box-shadow: var(--md-shadow);
 }
 
-.md-compare--purple {
-  border-top: 6px solid var(--md-purple);
+.md-event--jumpstart { border-top: 6px solid var(--jumpstart); }
+.md-event--ggj { border-top: 6px solid var(--ggj); }
+
+.md-event__facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
 }
 
-.md-compare--coral {
-  border-top: 6px solid var(--md-coral);
+.md-event__facts > div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--md-line);
 }
 
-.md-chip {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 12px;
+.md-event__facts dt {
   font-size: 0.85rem;
   font-weight: 700;
-  border-radius: 999px;
+  line-height: 1.9;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.md-chip--purple { color: var(--md-purple); background: var(--md-purple-soft); }
-.md-chip--coral { color: #a8380a; background: var(--md-coral-soft); }
+.md-event--jumpstart dt { color: var(--jumpstart); }
+.md-event--ggj dt { color: var(--ggj-ink); }
 
-.md-checklist li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-top: 10px;
+.md-event__facts dd {
+  margin: 0;
   color: var(--md-muted);
 }
 
-.md-checklist svg {
-  flex: none;
-  margin-top: 4px;
-  color: var(--md-teal-ink);
+.md-event .md-btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
-/* ---------------- Journey ---------------- */
-
-.md-steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-}
-
-/* connecting line between markers */
-.md-steps::before {
-  content: "";
-  position: absolute;
-  top: 36px;
-  left: 12.5%;
-  right: 12.5%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--md-river), var(--md-teal), var(--md-yellow), var(--md-coral));
-  border-radius: 3px;
-}
-
-.md-step {
-  position: relative;
+.md-events__note {
+  margin-top: 28px;
+  font-weight: 600;
   text-align: center;
 }
 
-.md-step__marker {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 24px;
-}
+@media (max-width: 767px) {
+  .md-events {
+    grid-template-columns: 1fr;
+  }
 
-.md-step__icon {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  color: #fff;
-  border-radius: 22px;
-  box-shadow: 0 0 0 8px var(--md-tint);
-  transition: transform 0.2s ease;
-}
-
-.md-step:hover .md-step__icon {
-  transform: translateY(-4px) rotate(-4deg);
-}
-
-/* Each step takes a GCHV logo colour: river, valley, sun, sunset */
-.md-step--discover .md-step__icon { background: var(--md-river); }
-.md-step--learn .md-step__icon { background: var(--md-teal-ink); }
-.md-step--connect .md-step__icon { background: var(--md-yellow); color: var(--md-ink); }
-.md-step--create .md-step__icon { background: var(--md-coral-ink); }
-
-.md-step__num {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--md-ink);
-  background: #fff;
-  border: 2px solid var(--md-ink);
-  border-radius: 50%;
-}
-
-.md-step__body {
-  height: calc(100% - 96px);
-  padding: 24px;
-  background: #fff;
-  border-radius: var(--md-radius);
-  box-shadow: var(--md-shadow);
-}
-
-.md-step__count {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--md-muted);
-}
-
-.md-step__summary {
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.md-step__detail {
-  font-size: 0.98rem;
-  color: var(--md-muted);
-}
-
-.md-roles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.md-roles li {
-  padding: 3px 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--md-purple);
-  background: var(--md-purple-soft);
-  border-radius: 999px;
+  .md-event .md-btn {
+    align-self: stretch;
+  }
 }
 
 /* AI message: visually distinct gradient banner */
@@ -832,7 +958,7 @@
   margin: 56px auto 0;
   padding: 24px 32px;
   color: #fff;
-  background: linear-gradient(110deg, var(--md-purple) 0%, #a3234f 62%, #b8400c 100%);
+  background: linear-gradient(110deg, var(--md-purple-2) 0%, var(--jumpstart) 55%, #3f22a8 100%);
   border-radius: var(--md-radius);
   box-shadow: var(--md-shadow-lg);
 }
@@ -903,8 +1029,8 @@
   padding: 3px 9px;
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--md-teal-ink);
-  background: var(--md-teal-soft);
+  color: var(--jumpstart);
+  background: var(--jumpstart-soft);
   border-radius: 999px;
 }
 
@@ -935,29 +1061,29 @@
 }
 
 .md-week__cell--jam .md-week__dow {
-  color: var(--md-yellow);
+  color: var(--ggj);
 }
 
 .md-week__cell--jam .md-week__tag {
   color: var(--md-ink);
-  background: var(--md-yellow);
+  background: var(--ggj);
 }
 
 .md-week__link {
   margin-top: auto;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--md-yellow) !important;
+  color: var(--ggj) !important;
 }
 
 /* ---------------- Global Game Jam ---------------- */
 
 .md-jam {
   padding: 64px 0 80px;
-  color: #e8e6ff;
+  color: #e9ecf5;
   background:
-    radial-gradient(700px 400px at 0% 0%, rgba(91, 53, 213, 0.55), transparent 60%),
-    radial-gradient(500px 360px at 100% 100%, rgba(253, 112, 4, 0.4), transparent 60%),
+    radial-gradient(700px 400px at 0% 0%, rgba(47, 174, 106, 0.4), transparent 60%),
+    radial-gradient(500px 360px at 100% 100%, rgba(31, 122, 77, 0.55), transparent 60%),
     #171938;
 }
 
@@ -982,7 +1108,7 @@
 }
 
 .md-hours:focus-visible {
-  outline: 3px solid var(--md-yellow);
+  outline: 3px solid var(--ggj);
   outline-offset: 3px;
 }
 
@@ -1020,7 +1146,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--md-yellow);
+  color: var(--ggj);
 }
 
 .md-hours__ticks,
@@ -1033,7 +1159,7 @@
   left: 0;
   right: 0;
   font-size: 0.7rem;
-  color: #a7a3d6;
+  color: #b8bfd0;
   transform: translateY(-50%);
 }
 
@@ -1053,8 +1179,8 @@
   right: 4px;
   top: var(--open-top);
   height: var(--open-h);
-  background: rgba(124, 92, 255, 0.22);
-  border: 1px solid rgba(124, 92, 255, 0.5);
+  background: rgba(47, 174, 106, 0.16);
+  border: 1px solid rgba(47, 174, 106, 0.45);
   border-radius: 10px;
 }
 
@@ -1096,7 +1222,7 @@
   padding: 1px 8px;
   font-weight: 700;
   color: var(--md-ink);
-  background: var(--md-yellow);
+  background: var(--ggj);
   border-radius: 999px;
 }
 
@@ -1104,7 +1230,7 @@
   left: -7px;
   width: 6px;
   height: 6px;
-  background: var(--md-yellow);
+  background: var(--ggj);
 }
 
 .md-hours__ev--allday {
@@ -1325,8 +1451,8 @@ a.md-sponsor:hover {
   width: 56px;
   height: 56px;
   font-size: 1rem;
-  color: #6a4a00;
-  background: var(--md-yellow-soft);
+  color: var(--ggj-ink);
+  background: var(--ggj-soft);
   border-radius: 50%;
 }
 
@@ -1482,7 +1608,6 @@ a.md-sponsor:hover {
 
 @media (max-width: 900px) {
   .md-hero__grid,
-  .md-about,
   .md-involved,
   .md-faq,
   .md-section-head--split {
@@ -1497,41 +1622,6 @@ a.md-sponsor:hover {
 
   .md-faq__head {
     position: static;
-  }
-
-  /* Journey stacks into a vertical timeline */
-  .md-steps {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .md-steps::before {
-    top: 36px;
-    bottom: 36px;
-    left: 36px;
-    right: auto;
-    width: 3px;
-    height: auto;
-    background: linear-gradient(180deg, var(--md-river), var(--md-teal), var(--md-yellow), var(--md-coral));
-  }
-
-  .md-step {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    gap: 20px;
-    text-align: left;
-  }
-
-  .md-step__marker {
-    margin: 0;
-  }
-
-  .md-step__body {
-    height: auto;
-  }
-
-  .md-roles {
-    justify-content: flex-start;
   }
 
 }
@@ -1578,29 +1668,6 @@ a.md-sponsor:hover {
   .md-partners,
   .md-sponsors {
     grid-template-columns: 1fr;
-  }
-
-  .md-step {
-    grid-template-columns: 56px 1fr;
-    gap: 16px;
-  }
-
-  .md-step__marker,
-  .md-step__icon {
-    width: 56px;
-    height: 56px;
-  }
-
-  .md-step__icon {
-    border-radius: 18px;
-  }
-
-  .md-steps::before {
-    left: 28px;
-  }
-
-  .md-step__body {
-    padding: 20px;
   }
 
   .md-ai {

@@ -17,12 +17,7 @@
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     gamepad: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/>',
     pin: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    discover: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-    learn: '<path d="M2 6.5 12 3l10 3.5L12 10 2 6.5z"/><path d="M6 8.5V14c0 1.7 2.7 3 6 3s6-1.3 6-3V8.5"/>',
-    connect: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c.5-3 2.8-5 5.5-5s5 2 5.5 5M14 14.5c.9-.3 1.9-.5 3-.5 2.4 0 4.2 1.6 4.5 4.5"/>',
-    create: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3z"/>',
     sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
-    check: '<path d="M4 12.5l5 5L20 6.5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 4-6 8-6s7.4 2 8 6"/>',
     chat: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/>',
@@ -51,38 +46,6 @@
     if (cut === -1) return; // keep plain bound text
     h1.innerHTML = '<span class="md-h1__a">' + esc(text.slice(0, cut + 1)) + "</span> " +
       '<span class="md-h1__b">' + esc(text.slice(cut + 1).trim()) + "</span>";
-  }
-
-  function renderCompare() {
-    var c = G.computed();
-    var card = function (block, when, tone) {
-      return '<article class="md-compare md-compare--' + tone + '">' +
-        '<p class="md-chip md-chip--' + tone + '">' + esc(when) + "</p>" +
-        '<h3 class="md-h3">' + esc(block.title) + "</h3>" +
-        '<ul class="md-checklist">' + block.points.map(function (p) {
-          return "<li>" + icon("check", 18) + "<span>" + esc(p) + "</span></li>";
-        }).join("") + "</ul></article>";
-    };
-    return card(D.about.jumpstart, c.workshopRange, "purple") + card(D.about.jam, c.jamRange, "coral");
-  }
-
-  function renderJourney() {
-    return D.journey.map(function (stage, i) {
-      var roles = stage.roles
-        ? '<ul class="md-roles" aria-label="Roles to explore">' + stage.roles.map(function (r) {
-          return "<li>" + esc(r) + "</li>";
-        }).join("") + "</ul>"
-        : "";
-      return '<li class="md-step md-step--' + esc(stage.id) + '">' +
-        '<div class="md-step__marker"><span class="md-step__icon">' + icon(stage.id, 28) + "</span>" +
-        '<span class="md-step__num" aria-hidden="true">' + (i + 1) + "</span></div>" +
-        '<div class="md-step__body">' +
-        '<p class="md-step__count">Step ' + (i + 1) + "</p>" +
-        '<h3 class="md-h3">' + esc(stage.title) + "</h3>" +
-        '<p class="md-step__summary">' + esc(stage.summary) + "</p>" +
-        '<p class="md-step__detail">' + esc(stage.detail) + "</p>" + roles +
-        "</div></li>";
-    }).join("");
   }
 
   // Week strip: Mon–Thu workshops, then one Global Game Jam block for the jam days.
@@ -237,8 +200,6 @@
     G.bind(document);
     renderHeadline();
 
-    fill("md-compare", renderCompare());
-    fill("md-journey", renderJourney());
     fill("md-week", renderWeek());
     fill("md-schedule", renderHourGrid());
     fill("md-audiences", D.getInvolved.audiences.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join(""));
