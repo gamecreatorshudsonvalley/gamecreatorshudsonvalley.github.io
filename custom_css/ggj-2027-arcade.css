@@ -534,7 +534,7 @@ a.md-sponsor:hover {
 
 /* Day gauge: Jumpstart pink segments in a dark panel */
 .md-launch .md-launch__seg { fill: var(--arc-pink); }
-.md-launch rect[x="250"][y="200"] { fill: var(--arc-panel); stroke: var(--arc-violet); }
+.md-launch rect[x="250"][y="200"] { fill: var(--arc-panel); stroke: var(--arc-outline); }
 
 /* Spring base and crate plate read on the dark background */
 .md-launch rect[x="122"][y="320"],
@@ -545,8 +545,30 @@ a.md-sponsor:hover {
 .md-launch .md-launch__burst { fill: rgba(255, 197, 51, 0.22); stroke: var(--arc-yellow); }
 
 /* Team table: dark panel with a violet outline */
-.md-launch rect[y="196"][width="320"] { fill: var(--arc-panel); stroke: var(--arc-violet); }
-.md-launch [fill="#e8e2d2"] { fill: #3a2a5c; }
+.md-launch rect[y="196"][width="320"] { fill: var(--arc-panel); stroke: var(--arc-outline); }
+.md-launch [fill="#e8e2d2"] { fill: #5b4290; }            /* laptop: lighter than the table so it reads in front of it */
+
+/* Outlines: the dark outer outlines (#171938) disappear on the near-black background, so outlines
+   facing the background become a soft lavender. Dark detail stays dark wherever it sits on white:
+   faces, the white skill bubbles, the white game screen and the keyboard. */
+.md-launch {
+  --arc-outline: #c4adf5;
+}
+
+.md-launch [stroke="#171938"] { stroke: var(--arc-outline); }
+
+.md-launch pattern [stroke="#171938"],                     /* design grid inside the crate block */
+.md-launch path[fill="none"][stroke-width="2"],            /* smiles */
+.md-launch g[fill="none"][stroke-width="2"],               /* glasses */
+.md-launch g[stroke="#171938"][stroke-width="2.5"],        /* pieces inside the game screen */
+.md-launch .md-team__on > g[transform] [stroke="#171938"], /* icons in the white skill bubbles */
+.md-launch path[d^="M187 188"] {                           /* keyboard keys */
+  stroke: #171938;
+}
+
+/* Fills that were the same near-black as the background */
+.md-launch path[fill="#171938"]:not([d^="M100 20"]) { fill: #4a2f80; }   /* dark hair: deep violet so the head shape reads */
+.md-launch rect[x="118"][y="196"] { fill: var(--arc-outline); }         /* drawing tablet edge on the table */
 
 /* Neon glow around the whole scene */
 .md-launch__svg { filter: drop-shadow(0 0 10px rgba(139, 61, 255, 0.35)); }
