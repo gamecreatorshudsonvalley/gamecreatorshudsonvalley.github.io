@@ -43,7 +43,6 @@
             <nav class="md-nav" id="md-menu" aria-label="Page">
                 <ul>
                     <li><a href="#register">Register</a></li>
-                    <li><a href="#workshops">Workshops</a></li>
                     <li><a href="#jam">Game Jam</a></li>
                     <li><a href="#faq">FAQ</a></li>
                     <li><a href="index.html">GCHV Home</a></li>
@@ -155,7 +154,7 @@
 
             <!-- Key dates -->
             <div class="md-container">
-                <ul class="md-facts" aria-label="Key dates and location">
+                <ul class="md-facts" aria-label="Key dates">
                     <li>
                         <a class="md-fact md-fact--link md-fact--jumpstart" data-ggj-href="links.workshopRegistration">
                             <span class="md-fact__icon md-fact__icon--jumpstart" data-icon="calendar" aria-hidden="true"></span>
@@ -176,70 +175,40 @@
                             </span>
                         </a>
                     </li>
-                    <li>
-                        <div class="md-fact">
-                            <span class="md-fact__icon md-fact__icon--yellow" data-icon="pin" aria-hidden="true"></span>
-                            <span class="md-fact__text">
-                                <span class="md-fact__label">Location</span>
-                                <span class="md-fact__value" data-ggj-text="computed.location"></span>
-                            </span>
-                        </div>
-                    </li>
                 </ul>
             </div>
         </section>
 
-        <!-- 2. TWO EVENTS, TWO REGISTRATIONS -->
-        <section id="register" class="md-section md-section--compact" aria-labelledby="register-title">
-            <div class="md-container">
-                <div class="md-section-head">
-                    <p class="md-label">Register</p>
-                    <h2 id="register-title" class="md-h2">Two Events, Two Registrations</h2>
-                </div>
-                <div class="md-events">
-                    <article class="md-event md-event--jumpstart" aria-labelledby="event-jumpstart">
-                        <h3 id="event-jumpstart" class="md-h3">Jumpstart Workshops</h3>
-                        <dl class="md-event__facts">
-                            <div><dt>When</dt><dd>Mon–Thu, Jan 25–28</dd></div>
-                            <div><dt>What</dt><dd>Four standalone beginner classes, ~1 hour each</dd></div>
-                            <div><dt>Who</dt><dd>Anyone who is interested in game dev skills</dd></div>
-                            <div><dt>Cost</dt><dd>Free</dd></div>
-                        </dl>
-                        <a data-ggj-href="links.workshopRegistration" class="md-btn md-btn--jumpstart">Register for workshops <span aria-hidden="true">&rarr;</span></a>
-                    </article>
-                    <article class="md-event md-event--ggj" aria-labelledby="event-ggj">
-                        <h3 id="event-ggj" class="md-h3">Global Game Jam</h3>
-                        <dl class="md-event__facts">
-                            <div><dt>When</dt><dd>Fri–Sun, Jan 29–31</dd></div>
-                            <div><dt>What</dt><dd>A worldwide weekend of making games in teams</dd></div>
-                            <div><dt>Who</dt><dd>Everyone! Newcomers, industry vets, and everyone in between</dd></div>
-                            <div><dt>Cost</dt><dd>Free</dd></div>
-                        </dl>
-                        <a data-ggj-href="links.ggjRegistration" target="_blank" rel="noopener" class="md-btn md-btn--ggj">Register on globalgamejam.org <span aria-hidden="true">&#8599;</span><span class="ggj-sr-only"> (opens in a new tab)</span></a>
-                    </article>
-                </div>
-                <p class="md-events__note">Go to one, the other, or both. Each needs its own registration.</p>
-            </div>
-        </section>
-
-        <!-- 4. WORKSHOPS -->
-        <section id="workshops" class="md-section md-section--joined" aria-labelledby="workshops-title">
+        <!-- 2. THE WEEK: workshop days + jam on one timeline, each event with its own registration bar.
+             The day cells are rendered by modern.js ahead of the two bars below. -->
+        <section id="register" class="md-section md-section--joined" aria-labelledby="register-title">
             <div class="md-container">
                 <div class="md-section-head md-section-head--split">
                     <div>
-                        <p class="md-label md-label--js">Program</p>
-                        <h2 id="workshops-title" class="md-h2">Upcoming Workshops</h2>
+                        <p class="md-label">Register</p>
+                        <h2 id="register-title" class="md-h2">Learn, Then Jam</h2>
                     </div>
-                    <p class="md-body-lg">One beginner workshop each day, Monday through Thursday. Each one stands alone, so join as many as you like.</p>
+                    <p class="md-body-lg">Four free beginner workshops, then Global Game Jam. Each has its own registration.</p>
                 </div>
-                <ol class="md-week" id="md-week" aria-label="Workshop week at a glance"></ol>
-
-                <!-- AI-assisted learning message (the only AI mention on the page) -->
-                <aside class="md-ai" aria-label="Learning tip">
-                    <span class="md-ai__icon" data-icon="sparkle" aria-hidden="true"></span>
-                    <p class="md-ai__text" data-ggj-text="aiMessage.text"></p>
-                    <p class="md-ai__note" data-ggj-text="aiMessage.note"></p>
-                </aside>
+                <ol class="md-week md-week--bars" id="md-week" aria-label="The week: workshops, then the game jam">
+                    <li class="md-bar md-bar--jumpstart">
+                        <div class="md-bar__text">
+                            <h3 class="md-bar__title">Jumpstart Workshops</h3>
+                            <p class="md-bar__facts">Free · ~1 hour each · For anyone who is interested in game dev skills</p>
+                            <p class="md-bar__note">Workshops may incorporate AI-powered tools to help participants go from no prior experience to actively contributing to game development projects.</p>
+                        </div>
+                        <a data-ggj-href="links.workshopRegistration" class="md-btn md-btn--jumpstart">Register for workshops <span aria-hidden="true">&rarr;</span></a>
+                    </li>
+                    <li class="md-bar md-bar--ggj">
+                        <div class="md-bar__text">
+                            <h3 class="md-bar__title">Global Game Jam</h3>
+                            <p class="md-bar__facts">Free · Everyone! Newcomers, industry vets, and everyone in between</p>
+                            <p class="md-bar__note">At <span data-ggj-text="computed.location">Mount Saint Mary College, Newburgh, NY</span></p>
+                        </div>
+                        <a data-ggj-href="links.ggjRegistration" target="_blank" rel="noopener" class="md-btn md-btn--ggj">Register on the GGJ site <span aria-hidden="true">&#8599;</span><span class="ggj-sr-only"> (opens in a new tab)</span></a>
+                    </li>
+                </ol>
+                <p class="md-week__note">Go to one, the other, or both. Each needs its own registration.</p>
             </div>
         </section>
 

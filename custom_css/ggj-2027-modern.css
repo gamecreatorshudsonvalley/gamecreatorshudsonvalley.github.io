@@ -751,7 +751,7 @@
 
 .md-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   margin: 56px 0 0;
   padding: 0;
@@ -782,7 +782,6 @@
 .md-fact__icon--purple { color: var(--md-purple); background: var(--md-purple-soft); }
 .md-fact__icon--coral { color: var(--md-coral-ink); background: var(--md-coral-soft); }
 .md-fact__icon--teal { color: var(--md-teal-ink); background: var(--md-teal-soft); }
-.md-fact__icon--yellow { color: #8a5a00; background: var(--md-yellow-soft); }
 .md-fact__icon--jumpstart { color: var(--jumpstart); background: var(--jumpstart-soft); }
 .md-fact__icon--ggj { color: var(--ggj-ink); background: var(--ggj-soft); }
 
@@ -876,113 +875,86 @@
   margin-bottom: 0;
 }
 
-/* Two events, two registrations */
-.md-events {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+/* ---------------- Your week: timeline with registration bars ----------------
+   Row 1: the four workshop days, then the jam block spanning three columns.
+   Row 2: a purple Jumpstart bar under the workshop days and a green jam bar under the jam.
+   On narrow screens each bar follows its own days. */
+
+.md-week.md-week--bars {
+  grid-template-areas:
+    "d1 d2 d3 d4 jam jam jam"
+    "js js js js g   g   g";
 }
 
-.md-event {
+.md-week--bars > :nth-child(1) { grid-area: d1; }
+.md-week--bars > :nth-child(2) { grid-area: d2; }
+.md-week--bars > :nth-child(3) { grid-area: d3; }
+.md-week--bars > :nth-child(4) { grid-area: d4; }
+.md-week--bars > .md-week__cell--jam { grid-area: jam; }
+.md-week--bars > .md-bar--jumpstart { grid-area: js; }
+.md-week--bars > .md-bar--ggj { grid-area: g; }
+
+.md-bar {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  background: #fff;
-  border: 1px solid var(--md-line);
-  border-radius: var(--md-radius);
-  box-shadow: var(--md-shadow);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 20px 22px;
+  border: 3px solid;
+  border-radius: var(--md-radius-sm);
 }
 
-.md-event--jumpstart { border-top: 6px solid var(--jumpstart); }
-.md-event--ggj { border-top: 6px solid var(--ggj); }
+.md-bar--jumpstart {
+  background: var(--jumpstart-soft);
+  border-color: var(--jumpstart);
+}
 
-.md-event__facts {
-  display: grid;
-  gap: 12px;
+.md-bar--ggj {
+  background: var(--ggj-soft);
+  border-color: var(--ggj);
+}
+
+.md-bar__text {
+  flex: 1 1 260px;
+}
+
+.md-bar__title {
+  margin: 0 0 4px;
+  font-family: var(--md-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.md-bar__facts {
   margin: 0;
+  font-weight: 600;
 }
 
-.md-event__facts > div {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--md-line);
-}
-
-.md-event__facts dt {
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.9;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.md-event--jumpstart dt { color: var(--jumpstart); }
-.md-event--ggj dt { color: var(--ggj-ink); }
-
-.md-event__facts dd {
-  margin: 0;
+.md-bar__note {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
   color: var(--md-muted);
 }
 
-.md-event .md-btn {
-  margin-top: auto;
-  align-self: flex-start;
+.md-bar .md-btn {
+  flex: none;
 }
 
-.md-events__note {
+.md-week__note {
   margin-top: 28px;
   font-weight: 600;
   text-align: center;
 }
 
-@media (max-width: 767px) {
-  .md-events {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  .md-week.md-week--bars {
+    grid-template-areas: "d1 d2" "d3 d4" "js js" "jam jam" "g g";
   }
 
-  .md-event .md-btn {
-    align-self: stretch;
+  .md-bar .md-btn {
+    width: 100%;
   }
-}
-
-/* AI message: visually distinct gradient banner */
-.md-ai {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 20px;
-  align-items: center;
-  max-width: 860px;
-  margin: 56px auto 0;
-  padding: 24px 32px;
-  color: #fff;
-  background: linear-gradient(110deg, var(--md-purple-2) 0%, var(--jumpstart) 55%, #3f22a8 100%);
-  border-radius: var(--md-radius);
-  box-shadow: var(--md-shadow-lg);
-}
-
-.md-ai__icon {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 16px;
-}
-
-.md-ai__text {
-  font-family: var(--md-display);
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.md-ai__note {
-  font-size: 0.95rem;
-  color: #f1ebff;
 }
 
 /* ---------------- Workshops (week strip) ---------------- */
@@ -1668,16 +1640,6 @@ a.md-sponsor:hover {
   .md-partners,
   .md-sponsors {
     grid-template-columns: 1fr;
-  }
-
-  .md-ai {
-    grid-template-columns: 1fr;
-    padding: 24px;
-  }
-
-  .md-ai__icon {
-    grid-row: auto;
-    margin-bottom: 8px;
   }
 
   .md-involved {

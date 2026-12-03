@@ -16,8 +16,6 @@
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     gamepad: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/>',
-    pin: '<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 4-6 8-6s7.4 2 8 6"/>',
     chat: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/>',
@@ -200,7 +198,9 @@
     G.bind(document);
     renderHeadline();
 
-    fill("md-week", renderWeek());
+    // The week list already holds the two registration bars; the day cells go in front of them.
+    var week = document.getElementById("md-week");
+    if (week) week.insertAdjacentHTML("afterbegin", renderWeek());
     fill("md-schedule", renderHourGrid());
     fill("md-audiences", D.getInvolved.audiences.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join(""));
     fill("md-partners", G.presentingPartners().map(function (p) { return orgCard(p, "md-partner"); }).join(""));
@@ -216,7 +216,7 @@
       .join(", ").replace(/, ([^,]*)$/, ", and $1") + ".");
 
     document.querySelectorAll("[data-icon]").forEach(function (el) {
-      el.innerHTML = icon(el.getAttribute("data-icon"), el.classList.contains("md-ai__icon") ? 28 : 22);
+      el.innerHTML = icon(el.getAttribute("data-icon"), 22);
     });
 
     G.initNavToggle(document.querySelector(".md-menu-btn"), document.getElementById("md-menu"));

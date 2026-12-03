@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Program + Register: merge options (scratch) | GGJ 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Uses the real page stylesheets so each option looks like it would on ggj-2027.html. -->
+<link rel="stylesheet" href="../custom_css/ggj-2027-shared.css">
+<link rel="stylesheet" href="../custom_css/ggj-2027-modern.css">
+<!--
+  SCRATCH PAGE: three ways to merge "Two Events, Two Registrations" with "Upcoming Workshops".
+  Not linked from the site. Narrow the window (or use the browser's phone view) to see the stacked layouts.
+-->
+<style>
+  /* ---------- scratch page chrome ---------- */
+  .cmp-intro { padding: 48px 0 8px; }
+  .cmp-intro h1 { font-family: var(--md-display); font-weight: 800; font-size: 2.2rem; letter-spacing: -0.02em; margin: 0; }
+  .cmp-intro p { margin: 8px 0 0; max-width: 760px; color: var(--md-muted); }
+  .cmp-intro a { font-weight: 600; }
+  .cmp-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .cmp-jump a { padding: 6px 14px; font-weight: 700; font-size: .9rem; text-decoration: none; background: #fff; border: 1px solid var(--md-line); border-radius: 999px; }
+  .cmp-opt { margin: 40px 0 0; border-top: 3px dashed var(--md-line); }
+  .cmp-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; padding: 28px 0 0; }
+  .cmp-meta .cmp-num { grid-row: span 3; display: grid; place-items: center; width: 44px; height: 44px; font-family: var(--md-display); font-weight: 800; font-size: 1.3rem; color: #fff; background: var(--md-ink); border-radius: 12px; }
+  .cmp-meta h2 { margin: 0; font-family: var(--md-display); font-size: 1.5rem; font-weight: 800; }
+  .cmp-meta p { margin: 0; color: var(--md-muted); max-width: 820px; }
+  .cmp-meta ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .92rem; }
+  .cmp-meta li::before { margin-right: 6px; font-weight: 800; }
+  .cmp-meta .pro::before { content: "+"; color: var(--md-teal-ink); }
+  .cmp-meta .con::before { content: "−"; color: var(--md-coral-ink); }
+  .cmp-stage { margin-top: 8px; }
+  .cmp-stage .md-section { padding: 56px 0 72px; }
+  .cmp-table { width: 100%; margin: 24px 0 64px; border-collapse: collapse; background: #fff; border-radius: var(--md-radius-sm); overflow: hidden; box-shadow: var(--md-shadow); font-size: .95rem; }
+  .cmp-table th, .cmp-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--md-line); vertical-align: top; }
+  .cmp-table thead th { font-weight: 800; background: var(--md-tint); }
+  .cmp-table tbody th { font-weight: 700; white-space: nowrap; }
+  .cmp-best { font-weight: 700; color: var(--md-teal-ink); }
+
+  /* shared bits for the merged sections */
+  .mx-chip { display: inline-block; padding: 3px 10px; font-size: .8rem; font-weight: 800; border-radius: 999px; }
+  .mx-chip--js { color: var(--jumpstart); background: var(--jumpstart-soft); }
+  .mx-chip--ggj { color: var(--ggj-ink); background: var(--ggj-soft); }
+  .mx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .mx-head .md-h3 { margin: 0; }
+  .mx-link { font-weight: 600; }
+  .mx-facts .md-event__facts > div:first-child { border-top: 0; padding-top: 0; }
+
+  /* ---------- Option 1: one week, two panels ---------- */
+  .o1-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .o1-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .o1-days .md-week__cell { min-height: 0; box-shadow: none; background: var(--md-bg); }
+  .o1-jam { margin: 0; padding: 0; list-style: none; }
+  .o1-jam .md-week__cell { min-height: 0; box-shadow: none; }
+  @media (max-width: 900px) {
+    .o1-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .o1-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ---------- Option 2: timeline with registration bars ---------- */
+  .o2-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-areas:
+      "d1 d2 d3 d4 jam jam jam"
+      "js js js js g   g   g";
+    gap: 10px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .o2-grid > :nth-child(1) { grid-area: d1; } .o2-grid > :nth-child(2) { grid-area: d2; }
+  .o2-grid > :nth-child(3) { grid-area: d3; } .o2-grid > :nth-child(4) { grid-area: d4; }
+  .o2-grid > .md-week__cell--jam { grid-area: jam; }
+  .o2-bar--js { grid-area: js; } .o2-bar--ggj { grid-area: g; }
+  .o2-grid .md-week__cell { min-height: 170px; }
+  .o2-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 18px; border-radius: var(--md-radius-sm); border: 3px solid var(--md-ink); }
+  .o2-bar--js { background: var(--jumpstart-soft); border-color: var(--jumpstart); }
+  .o2-bar--ggj { background: var(--ggj-soft); border-color: var(--ggj); }
+  .o2-bar b { display: block; font-family: var(--md-display); font-size: 1.1rem; }
+  .o2-bar span { font-size: .9rem; color: var(--md-muted); }
+  .o2-bar .md-btn { min-height: 44px; padding: 10px 18px; font-size: .95rem; }
+  @media (max-width: 900px) {
+    .o2-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "d1 d2" "d3 d4" "js js" "jam jam" "g g";
+    }
+    .o2-grid .md-week__cell { min-height: 0; }
+    .o2-bar .md-btn { width: 100%; }
+  }
+
+  /* ---------- Option 3: cards first, day chips ---------- */
+  .o3-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .o3-days li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; text-align: center; background: var(--jumpstart-soft); border-radius: 12px; }
+  .o3-days b { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--jumpstart); }
+  .o3-days strong { font-family: var(--md-display); font-size: 1.4rem; line-height: 1; }
+  .o3-days span { font-size: .75rem; font-style: italic; color: var(--md-muted); }
+  .o3-jamdays { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ggj-soft); border-radius: 12px; }
+  .o3-jamdays strong { font-family: var(--md-display); font-size: 1.4rem; line-height: 1; }
+  .o3-jamdays b { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--ggj-ink); }
+</style>
+</head>
+<body class="md">
+<main class="md-container">
+
+  <div class="cmp-intro">
+    <h1>Merge "Register" and "Upcoming Workshops"</h1>
+    <p>Three ways to combine the two sections into one, built with the page's real styles. Each ends with the "one, the other, or both" note and the AI tip. Narrow the window to see the phone layout. A side-by-side summary is at the bottom.</p>
+    <nav class="cmp-jump" aria-label="Options"><a href="#opt1">1 · Two panels</a><a href="#opt2">2 · Timeline + bars</a><a href="#opt3">3 · Cards + day chips</a><a href="#summary">Summary</a></nav>
+  </div>
+
+  <!-- ===================== OPTION 1 ===================== -->
+  <div class="cmp-opt" id="opt1">
+    <div class="cmp-meta">
+      <span class="cmp-num">1</span>
+      <h2>One week, two panels <small style="font-size:.6em;color:var(--md-teal-ink)">recommended</small></h2>
+      <p>Each event gets one card holding its days, its key facts and its own register button. The Jumpstart card is wider because it holds four days.</p>
+      <ul><li class="pro">Dates and the right button sit together</li><li class="pro">Keeps the day cards for topics later</li><li class="con">Tallest of the three on phones</li></ul>
+    </div>
+    <div class="cmp-stage">
+      <section class="md-section" aria-label="Option 1 preview">
+        <div class="md-section-head">
+          <p class="md-label">Register</p>
+          <h2 class="md-h2">One Week, Two Events</h2>
+          <p class="md-body-lg">Free beginner workshops Monday to Thursday, then Global Game Jam that weekend.</p>
+        </div>
+        <div class="o1-grid">
+          <article class="md-event md-event--jumpstart">
+            <div class="mx-head"><h3 class="md-h3">Jumpstart Workshops</h3><span class="mx-chip mx-chip--js">Mon–Thu · Jan 25–28</span></div>
+            <ol class="o1-days" aria-label="Workshop days">
+              <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Mon</span><span class="md-week__day">25</span></span><span class="md-week__tag">Workshop 1</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+              <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Tue</span><span class="md-week__day">26</span></span><span class="md-week__tag">Workshop 2</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+              <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Wed</span><span class="md-week__day">27</span></span><span class="md-week__tag">Workshop 3</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+              <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Thu</span><span class="md-week__day">28</span></span><span class="md-week__tag">Workshop 4</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+            </ol>
+            <dl class="md-event__facts">
+              <div><dt>What</dt><dd>Four standalone beginner classes, ~1 hour each. Join as many as you like.</dd></div>
+              <div><dt>Who</dt><dd>Anyone who is interested in game dev skills</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+            <a href="#opt1" class="md-btn md-btn--jumpstart">Register for workshops <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="md-event md-event--ggj">
+            <div class="mx-head"><h3 class="md-h3">Global Game Jam</h3></div>
+            <ul class="o1-jam">
+              <li class="md-week__cell md-week__cell--jam"><span class="md-week__date"><span class="md-week__dow">Fri – Sun</span><span class="md-week__day">29–31</span></span><span class="md-week__tag">Global Game Jam</span><span class="md-week__title">Make a game with your team</span><a class="md-week__link" href="#opt1">See the weekend schedule</a></li>
+            </ul>
+            <dl class="md-event__facts">
+              <div><dt>What</dt><dd>A worldwide weekend of making games in teams</dd></div>
+              <div><dt>Who</dt><dd>Everyone! Newcomers, industry vets, and everyone in between</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+            <a href="#opt1" class="md-btn md-btn--ggj">Register on globalgamejam.org <span aria-hidden="true">&#8599;</span></a>
+          </article>
+        </div>
+        <p class="md-events__note">Go to one, the other, or both. Each needs its own registration.</p>
+        <aside class="md-ai" aria-label="Learning tip">
+          <span class="md-ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+          <p class="md-ai__text">AI can help you get started. Your creativity makes the game yours.</p>
+          <p class="md-ai__note">Optional. No AI tools or paid subscriptions are required to participate.</p>
+        </aside>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== OPTION 2 ===================== -->
+  <div class="cmp-opt" id="opt2">
+    <div class="cmp-meta">
+      <span class="cmp-num">2</span>
+      <h2>Timeline with registration bars</h2>
+      <p>The full seven-day strip leads. A purple bar under the four workshop days and a green bar under the jam carry the short facts and each register button.</p>
+      <ul><li class="pro">Clearest "week before, then the weekend"</li><li class="pro">Shortest on phones</li><li class="con">Who and what get squeezed into one line</li></ul>
+    </div>
+    <div class="cmp-stage">
+      <section class="md-section" aria-label="Option 2 preview">
+        <div class="md-section-head md-section-head--split">
+          <div><p class="md-label">Register</p><h2 class="md-h2">Your Week</h2></div>
+          <p class="md-body-lg">Four free beginner workshops, then Global Game Jam. Each has its own registration.</p>
+        </div>
+        <ol class="o2-grid" aria-label="The week">
+          <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Mon</span><span class="md-week__day">25</span></span><span class="md-week__tag">Workshop 1</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+          <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Tue</span><span class="md-week__day">26</span></span><span class="md-week__tag">Workshop 2</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+          <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Wed</span><span class="md-week__day">27</span></span><span class="md-week__tag">Workshop 3</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+          <li class="md-week__cell"><span class="md-week__date"><span class="md-week__dow">Thu</span><span class="md-week__day">28</span></span><span class="md-week__tag">Workshop 4</span><span class="md-week__title is-pending">Topic TBA</span><span class="md-week__meta is-pending">Time TBA</span></li>
+          <li class="md-week__cell md-week__cell--jam"><span class="md-week__date"><span class="md-week__dow">Fri – Sun</span><span class="md-week__day">29–31</span></span><span class="md-week__tag">Global Game Jam</span><span class="md-week__title">Make a game with your team</span><a class="md-week__link" href="#opt2">See the weekend schedule</a></li>
+          <li class="o2-bar o2-bar--js"><div><b>Jumpstart Workshops</b><span>Free · ~1 hour each · For anyone interested in game dev skills</span></div><a href="#opt2" class="md-btn md-btn--jumpstart">Register for workshops <span aria-hidden="true">&rarr;</span></a></li>
+          <li class="o2-bar o2-bar--ggj"><div><b>Global Game Jam</b><span>Free · All experience levels</span></div><a href="#opt2" class="md-btn md-btn--ggj">Register on GGJ site <span aria-hidden="true">&#8599;</span></a></li>
+        </ol>
+        <p class="md-events__note">Go to one, the other, or both. Each needs its own registration.</p>
+        <aside class="md-ai" aria-label="Learning tip">
+          <span class="md-ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+          <p class="md-ai__text">AI can help you get started. Your creativity makes the game yours.</p>
+          <p class="md-ai__note">Optional. No AI tools or paid subscriptions are required to participate.</p>
+        </aside>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== OPTION 3 ===================== -->
+  <div class="cmp-opt" id="opt3">
+    <div class="cmp-meta">
+      <span class="cmp-num">3</span>
+      <h2>Cards first, days as chips</h2>
+      <p>Today's Two Events cards stay as they are, with a compact row of day chips added to each. The full week strip goes away.</p>
+      <ul><li class="pro">Smallest change from today</li><li class="pro">Keeps the full facts</li><li class="con">No room for workshop topics and times later</li></ul>
+    </div>
+    <div class="cmp-stage">
+      <section class="md-section" aria-label="Option 3 preview">
+        <div class="md-section-head">
+          <p class="md-label">Register</p>
+          <h2 class="md-h2">Two Events, Two Registrations</h2>
+        </div>
+        <div class="md-events">
+          <article class="md-event md-event--jumpstart">
+            <h3 class="md-h3">Jumpstart Workshops</h3>
+            <ol class="o3-days" aria-label="Workshop days">
+              <li><b>MON</b><strong>25</strong><span>Topic TBA</span></li>
+              <li><b>TUE</b><strong>26</strong><span>Topic TBA</span></li>
+              <li><b>WED</b><strong>27</strong><span>Topic TBA</span></li>
+              <li><b>THU</b><strong>28</strong><span>Topic TBA</span></li>
+            </ol>
+            <dl class="md-event__facts">
+              <div><dt>What</dt><dd>Four standalone beginner classes, ~1 hour each</dd></div>
+              <div><dt>Who</dt><dd>Anyone who is interested in game dev skills</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+            <a href="#opt3" class="md-btn md-btn--jumpstart">Register for workshops <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="md-event md-event--ggj">
+            <h3 class="md-h3">Global Game Jam</h3>
+            <div class="o3-jamdays"><div><b>FRI – SUN</b><br><strong>29–31</strong></div><a class="mx-link" href="#opt3">See the weekend schedule</a></div>
+            <dl class="md-event__facts">
+              <div><dt>What</dt><dd>A worldwide weekend of making games in teams</dd></div>
+              <div><dt>Who</dt><dd>Everyone! Newcomers, industry vets, and everyone in between</dd></div>
+              <div><dt>Cost</dt><dd>Free</dd></div>
+            </dl>
+            <a href="#opt3" class="md-btn md-btn--ggj">Register on globalgamejam.org <span aria-hidden="true">&#8599;</span></a>
+          </article>
+        </div>
+        <p class="md-events__note">Go to one, the other, or both. Each needs its own registration.</p>
+        <aside class="md-ai" aria-label="Learning tip">
+          <span class="md-ai__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+          <p class="md-ai__text">AI can help you get started. Your creativity makes the game yours.</p>
+          <p class="md-ai__note">Optional. No AI tools or paid subscriptions are required to participate.</p>
+        </aside>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <div class="cmp-opt" id="summary">
+    <div class="cmp-meta"><span class="cmp-num">=</span><h2>Side by side</h2><p>Best in each row is in green.</p></div>
+    <table class="cmp-table">
+      <thead><tr><th scope="col"></th><th scope="col">1 · Two panels</th><th scope="col">2 · Timeline + bars</th><th scope="col">3 · Cards + day chips</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shows "week before, then weekend"</th><td>Good</td><td class="cmp-best">Best: one continuous strip</td><td>Weak</td></tr>
+        <tr><th scope="row">Makes the two registrations clear</th><td class="cmp-best">Best: one button per card</td><td>Good</td><td class="cmp-best">Best</td></tr>
+        <tr><th scope="row">Full who, what and cost</th><td class="cmp-best">Yes</td><td>Shortened to one line</td><td class="cmp-best">Yes</td></tr>
+        <tr><th scope="row">Room for topics and times later</th><td class="cmp-best">Yes, day cards</td><td class="cmp-best">Yes, day cards</td><td>Only a short topic</td></tr>
+        <tr><th scope="row">Length on phones (measured)</th><td>Longest, about 2,210px</td><td class="cmp-best">Shortest, about 1,680px</td><td>About 1,780px</td></tr>
+        <tr><th scope="row">Change from today</th><td>Medium</td><td>Medium</td><td class="cmp-best">Small</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

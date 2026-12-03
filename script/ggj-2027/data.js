@@ -26,7 +26,7 @@
  * Set a value to null to show the buttons as "unavailable" instead.
  * ====================================================================== */
 var WORKSHOP_REGISTRATION_URL = "#TODO-workshop-registration";
-var GGJ_REGISTRATION_URL = "#TODO-ggj-registration";
+var GGJ_REGISTRATION_URL = "https://globalgamejam.org/jam-sites/2027/ggj-2027-mount-mount-saint-mary-college";
 
 window.GGJ2027_DATA = {
 
@@ -97,12 +97,6 @@ window.GGJ2027_DATA = {
     virtualUnder18Allowed: null,    // true | false, once confirmed
     confirmedStatement: null,       // public wording to show once confirmed
     pendingStatement: "We're confirming participation requirements with our venue and organizers. More details will be announced before registration opens."
-  },
-
-  // One short message. Shown once per page, under the Upcoming Workshops week strip.
-  aiMessage: {
-    text: "AI can help you get started. Your creativity makes the game yours.",
-    note: "Optional. No AI tools or paid subscriptions are required to participate."
   },
 
   /* ------------------------------------------------------------------
