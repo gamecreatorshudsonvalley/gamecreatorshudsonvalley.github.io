@@ -1,0 +1,560 @@
+/*
+ * GGJ Jumpstart 2027: NEON ARCADE THEME (style layer)
+ * Loaded after ggj-2027-modern.css and only restyles it: no layout or copy changes.
+ * Remove the <link> to this file in ggj-2027.html to return to the light theme.
+ *
+ * Palette
+ *   background  #0D0718  near-black violet (never a light background)
+ *   panels      #1A0F2E  cards, bars, schedule
+ *   violet      #8B3DFF  outlines, borders, glows
+ *   purple      #A100FF  section headlines
+ *   hot pink    #FF3CAC  Jumpstart (workshops)
+ *   yellow      #FFC533  Global Game Jam; subtitles
+ *   mint        #69FFC1  rare accent only
+ *   white       #FFFFFF  body text
+ * Type: Russo One for headlines (ALL CAPS), Rajdhani for everything else.
+ * Glows only: no regular drop shadows.
+ */
+
+body.md {
+  --arc-bg: #0d0718;
+  --arc-panel: #1a0f2e;
+  --arc-panel-2: #120a24;
+  --arc-violet: #8b3dff;
+  --arc-purple: #a100ff;
+  --arc-pink: #ff3cac;
+  --arc-yellow: #ffc533;
+  --arc-mint: #69ffc1;
+  --arc-label: #c9a6ff;      /* neutral section labels: light violet, readable on the dark background */
+
+  /* Re-point the base theme's variables */
+  --md-bg: var(--arc-bg);
+  --md-tint: var(--arc-panel-2);
+  --md-line: rgba(139, 61, 255, 0.55);
+  --md-muted: #cfc8e0;
+  --md-purple: var(--arc-violet);
+  --md-purple-2: var(--arc-violet);
+  --md-purple-soft: rgba(139, 61, 255, 0.18);
+  --md-shadow: 0 0 0 1px rgba(139, 61, 255, 0.55), 0 0 18px rgba(139, 61, 255, 0.25);
+  --md-shadow-lg: 0 0 0 1px rgba(139, 61, 255, 0.85), 0 0 30px rgba(139, 61, 255, 0.45);
+  --md-display: "Russo One", "Rajdhani", system-ui, sans-serif;
+  --md-text: "Rajdhani", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Event coding: Jumpstart = hot pink, Global Game Jam = yellow */
+  --jumpstart: var(--arc-pink);
+  --jumpstart-soft: rgba(255, 60, 172, 0.14);
+  --ggj: var(--arc-yellow);
+  --ggj-ink: var(--arc-yellow);
+  --ggj-soft: rgba(255, 197, 51, 0.12);
+
+  color: #fff;
+  background: var(--arc-bg);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.md a {
+  color: #fff;
+  text-decoration-color: var(--arc-violet);
+  text-decoration-thickness: 2px;
+}
+
+.md a:hover {
+  text-decoration-color: var(--arc-pink);
+}
+
+.md-skip {
+  background: var(--arc-violet);
+}
+
+/* ---------------- Type ---------------- */
+
+.md-h1,
+.md-h2,
+.md-week__day,
+.md-footer__title {
+  font-weight: 400;          /* Russo One has a single weight */
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.md-h2 {
+  color: var(--arc-purple);
+  line-height: 1.02;
+  text-shadow: 0 0 18px rgba(161, 0, 255, 0.45);
+}
+
+.md-h2--light {
+  color: var(--arc-purple);
+}
+
+/* Title headline: pink-to-yellow vertical gradient with a dark offset outline (the page's only gradient) */
+.md-h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+  line-height: 1;
+}
+
+.md-h1__a,
+.md-h1__b {
+  color: transparent;
+  background: linear-gradient(180deg, var(--arc-pink) 15%, var(--arc-yellow) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-decoration: none;
+  filter: drop-shadow(3px 3px 0 #2c0a52);
+}
+
+/* Card titles and labels: Rajdhani Bold, ALL CAPS, wide tracking */
+.md-h3,
+.md-bar__title,
+.md-hours__head,
+.md-faq__item summary {
+  font-family: var(--md-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-hours__head {
+  font-size: 1.05rem;
+}
+
+.md-label {
+  color: var(--arc-label);
+  letter-spacing: 0.16em;
+}
+
+.md-label--js { color: var(--jumpstart); }
+.md-label--ggj,
+.md-label--light { color: var(--ggj); }
+
+/* Subtitles directly under headlines are yellow */
+.md-hero__tagline,
+.md-section-head .md-body-lg,
+.md-section-head p:not(.md-label) {
+  color: var(--arc-yellow);
+  font-weight: 600;
+}
+
+.md-body-lg {
+  color: var(--md-muted);
+}
+
+/* ---------------- Buttons ---------------- */
+
+.md-btn {
+  font-family: var(--md-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-btn--jumpstart {
+  color: var(--arc-bg) !important;
+  background: var(--arc-pink);
+  box-shadow: 0 0 18px rgba(255, 60, 172, 0.45);
+}
+
+.md-btn--jumpstart:hover {
+  background: #ff63bd;
+  box-shadow: 0 0 28px rgba(255, 60, 172, 0.6);
+}
+
+.md-btn--ggj,
+.md-jam .md-btn--ggj {
+  color: var(--arc-bg) !important;
+  background: var(--arc-yellow);
+  box-shadow: 0 0 18px rgba(255, 197, 51, 0.4);
+}
+
+.md-btn--ggj:hover,
+.md-jam .md-btn--ggj:hover {
+  background: #ffd45e;
+  box-shadow: 0 0 28px rgba(255, 197, 51, 0.55);
+}
+
+.md-btn--dark,
+.md-btn--outline,
+.md-btn--light {
+  color: #fff !important;
+  background: var(--arc-panel);
+  border-color: var(--arc-violet);
+  box-shadow: 0 0 14px rgba(139, 61, 255, 0.35);
+}
+
+.md-btn--dark:hover,
+.md-btn--outline:hover,
+.md-btn--light:hover {
+  background: #26164a;
+  box-shadow: 0 0 24px rgba(139, 61, 255, 0.55);
+}
+
+.md-btn--disabled,
+.md-btn.is-unavailable {
+  color: var(--md-muted) !important;
+  background: var(--arc-panel);
+  border-color: rgba(139, 61, 255, 0.5);
+}
+
+/* ---------------- Header ---------------- */
+
+.md-header {
+  background: rgba(13, 7, 24, 0.88);
+  border-bottom: 1px solid rgba(139, 61, 255, 0.55);
+  box-shadow: 0 0 20px rgba(139, 61, 255, 0.2);
+}
+
+.md-brand,
+.md-nav ul a {
+  color: #fff !important;
+}
+
+.md-nav ul a {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-nav ul a:hover,
+.md-nav ul a.is-active {
+  color: #fff !important;
+  background: rgba(139, 61, 255, 0.25);
+}
+
+.md-nav ul a.is-active {
+  box-shadow: inset 0 -3px 0 var(--arc-violet);
+}
+
+.md-menu-btn {
+  border-color: var(--arc-violet);
+}
+
+.md-menu-btn__bars,
+.md-menu-btn__bars::before,
+.md-menu-btn__bars::after {
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .md-nav {
+    background: var(--arc-panel);
+    border-bottom: 1px solid var(--arc-violet);
+  }
+}
+
+/* ---------------- Arcade backdrops: grid floor, dot clusters, violet arcs ----------------
+   Used on the hero and the dark jam band only. Decorative: pseudo-elements, no content. */
+
+.md-hero,
+.md-jam {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.md-hero {
+  background:
+    radial-gradient(800px 420px at 85% 10%, rgba(161, 0, 255, 0.22), transparent 65%),
+    radial-gradient(600px 380px at 0% 90%, rgba(255, 60, 172, 0.12), transparent 65%),
+    var(--arc-bg);
+}
+
+.md-jam {
+  background:
+    radial-gradient(700px 400px at 0% 0%, rgba(161, 0, 255, 0.28), transparent 60%),
+    radial-gradient(500px 360px at 100% 100%, rgba(255, 60, 172, 0.16), transparent 60%),
+    var(--arc-bg);
+  border-top: 1px solid rgba(139, 61, 255, 0.5);
+}
+
+/* Perspective grid floor along the bottom third */
+.md-hero::after,
+.md-jam::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -40%;
+  right: -40%;
+  bottom: 0;
+  height: 36%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 60, 172, 0.55) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(161, 0, 255, 0.6) 2px, transparent 2px);
+  background-size: 64px 44px;
+  background-position: center bottom;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+}
+
+/* Dot-grid clusters in the corners and thin violet arcs bleeding off the edges */
+.md-hero::before,
+.md-jam::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cpattern id='d' width='16' height='16' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='2' cy='2' r='1.6' fill='%23fff'/%3E%3C/pattern%3E%3Crect width='48' height='64' fill='url(%23d)'/%3E%3C/svg%3E") left 8px top 96px / 48px 64px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='64'%3E%3Cpattern id='d' width='16' height='16' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='2' cy='2' r='1.6' fill='%23fff'/%3E%3C/pattern%3E%3Crect width='48' height='64' fill='url(%23d)'/%3E%3C/svg%3E") right 8px bottom 28px / 48px 64px no-repeat,
+    radial-gradient(circle at 104% -8%, transparent 0 250px, rgba(139, 61, 255, 0.65) 251px 253px, transparent 254px),
+    radial-gradient(circle at -6% 72%, transparent 0 160px, rgba(139, 61, 255, 0.5) 161px 163px, transparent 164px);
+  opacity: 0.8;
+}
+
+/* Jam band: clusters in the top-right and bottom-left corners, clear of the heading */
+.md-jam::before {
+  background-position: right 8px top 24px, left 8px bottom 28px, 0 0, 0 0;
+}
+
+.md-hero__grid,
+.md-hero .md-container,
+.md-jam .md-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- Hero ---------------- */
+
+.md-eyebrow {
+  color: #fff;
+  background: var(--arc-panel);
+  border-color: var(--arc-violet);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.md-eyebrow__dot {
+  background: var(--arc-mint);           /* the one mint accent in the hero */
+  box-shadow: 0 0 0 4px rgba(105, 255, 193, 0.2), 0 0 12px var(--arc-mint);
+}
+
+.md-hero__closer {
+  color: var(--md-muted);
+}
+
+/* ---------------- Cards and panels ---------------- */
+
+.md-fact,
+.md-week__cell,
+.md-partner,
+.md-sponsor,
+.md-faq__item,
+.md-tags li {
+  color: #fff;
+  background: var(--arc-panel);
+  border-color: rgba(139, 61, 255, 0.55);
+}
+
+.md-fact--link {
+  color: #fff !important;
+}
+
+.md-fact--link:hover {
+  border-color: var(--arc-violet);
+}
+
+.md-fact__label,
+.md-week__dow {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.md-fact__value {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+.md-fact__more {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.md-week__tag {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-week__cell--jam {
+  background: var(--arc-panel);
+  border: 2px solid var(--arc-yellow);
+  box-shadow: 0 0 20px rgba(255, 197, 51, 0.25);
+}
+
+.md-week__cell--jam .md-week__day {
+  color: #fff;
+}
+
+.md-bar {
+  border-width: 2px;
+}
+
+.md-bar--jumpstart {
+  box-shadow: 0 0 22px rgba(255, 60, 172, 0.22);
+}
+
+.md-bar--ggj {
+  box-shadow: 0 0 22px rgba(255, 197, 51, 0.18);
+}
+
+.md-bar__facts {
+  color: #fff;
+}
+
+/* ---------------- Jam schedule ---------------- */
+
+.md-hours,
+.md-hours__axis {
+  background: var(--arc-panel);
+}
+
+.md-hours {
+  border-color: rgba(139, 61, 255, 0.6);
+  box-shadow: 0 0 24px rgba(139, 61, 255, 0.25);
+}
+
+.md-hours__axis {
+  box-shadow: 12px 0 0 var(--arc-panel);
+}
+
+.md-hours__col::before {
+  background: rgba(255, 197, 51, 0.1);
+  border-color: rgba(255, 197, 51, 0.45);
+}
+
+.md-hours__tick {
+  color: var(--md-muted);
+}
+
+/* ---------------- Get involved ---------------- */
+
+.md-involved {
+  background: var(--arc-panel);
+  border: 1px solid rgba(139, 61, 255, 0.7);
+  box-shadow: 0 0 30px rgba(139, 61, 255, 0.3);
+}
+
+.md-involved::before {
+  background: transparent;
+  border: 2px solid var(--arc-violet);
+  opacity: 0.6;
+}
+
+.md-involved::after {
+  background: transparent;
+  border: 2px solid var(--arc-pink);
+  opacity: 0.4;
+}
+
+/* ---------------- Partners and sponsors ---------------- */
+
+/* Logos are made for light backgrounds, so they sit on a white plate */
+.md-partner__mark.has-logo,
+.md-sponsor__mark.has-logo {
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+a.md-partner:hover,
+a.md-sponsor:hover {
+  border-color: var(--arc-violet);
+}
+
+/* ---------------- FAQ ---------------- */
+
+.md-faq__item summary {
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.md-faq__item[open] {
+  border-color: var(--arc-violet);
+}
+
+.md-faq__answer {
+  color: var(--md-muted);
+}
+
+.md-faq__toggle {
+  background: rgba(139, 61, 255, 0.25);
+}
+
+.md-faq__toggle::before,
+.md-faq__toggle::after {
+  background: #fff;
+}
+
+/* ---------------- Footer ---------------- */
+
+.md-footer {
+  color: var(--md-muted);
+  background: #07030f;
+  border-top: 1px solid rgba(139, 61, 255, 0.55);
+}
+
+.md-footer__title {
+  color: #fff;
+}
+
+/* Text that the base theme set in dark ink */
+.md-involved p:not(.md-label),
+.md-partner__sub,
+.md-sponsor__sub {
+  color: var(--md-muted);
+}
+
+.md-partner__name,
+.md-sponsor__name {
+  color: #fff;
+}
+
+.md-noscript {
+  color: var(--arc-bg);
+}
+
+/* ---------------- Hero art recolor ----------------
+   The drawing keeps its own colors in ggj-2027.html; these rules repaint it for the arcade theme,
+   so removing this stylesheet restores the original art. */
+
+.md-launch [fill="#5b35d5"] { fill: var(--arc-violet); }
+.md-launch [stroke="#5b35d5"] { stroke: var(--arc-violet); }
+.md-launch [fill="#f26d35"] { fill: var(--arc-pink); }
+.md-launch [stroke="#f26d35"] { stroke: var(--arc-pink); }
+.md-launch [fill="#e8409a"] { fill: #3dd6ff; }            /* cyan, from the guide's icon colors */
+.md-launch [stroke="#e8409a"] { stroke: #3dd6ff; }
+.md-launch [fill="#156b91"] { fill: #3d7bff; }
+.md-launch [fill="#ffcc00"] { fill: var(--arc-yellow); }
+.md-launch [stroke="#ffcc00"],
+.md-launch [stroke="#e0a800"] { stroke: var(--arc-yellow); }
+
+/* Day gauge: Jumpstart pink segments in a dark panel */
+.md-launch .md-launch__seg { fill: var(--arc-pink); }
+.md-launch rect[x="250"][y="200"] { fill: var(--arc-panel); stroke: var(--arc-violet); }
+
+/* Spring base and crate plate read on the dark background */
+.md-launch rect[x="122"][y="320"],
+.md-launch .md-launch__crate > rect:first-child { fill: var(--arc-violet); }
+
+/* Launch path and burst: Global Game Jam yellow */
+.md-launch .md-launch__path { stroke: var(--arc-yellow); }
+.md-launch .md-launch__burst { fill: rgba(255, 197, 51, 0.22); stroke: var(--arc-yellow); }
+
+/* Team table: dark panel with a violet outline */
+.md-launch rect[y="196"][width="320"] { fill: var(--arc-panel); stroke: var(--arc-violet); }
+.md-launch [fill="#e8e2d2"] { fill: #3a2a5c; }
+
+/* Neon glow around the whole scene */
+.md-launch__svg { filter: drop-shadow(0 0 10px rgba(139, 61, 255, 0.35)); }
+
+/* Phones: the side margins are too narrow for dot clusters, so keep only the arcs and grid floor */
+@media (max-width: 640px) {
+  .md-hero::before,
+  .md-jam::before {
+    background-size: 0 0, 0 0, auto, auto;
+  }
+}
